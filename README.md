@@ -4,10 +4,11 @@ White TV is a globe-first free live TV web app. Spin the interactive globe, tap 
 
 Features include:
 
-- a colourful drag-to-spin country globe, starting with Kenya;
+- a professional deep-navy design with a customised drag-to-spin globe, starting with Kenya;
 - free/public live channels loaded by country, category or the full public index;
-- in-page HLS playback, search and a random-channel dice button;
-- favourites and recently watched channels; and
+- in-page HLS playback with adaptive quality up to 4K when the broadcaster provides it, a quality selector, actual-resolution badge and fullscreen;
+- a Channels API section documenting the public JSON/M3U endpoints, with copy/open buttons and a live tester;
+- search, a random-channel dice button, favourites and recently watched channels; and
 - installable progressive web app (PWA) support.
 
 ## Content note
@@ -51,3 +52,9 @@ npx cap open android
 ```
 
 Build and sign the Android app in Android Studio before publishing it.
+
+## Copyright
+
+© 2026 Tylor White. All rights reserved.
+
+The copyright covers the White TV site, brand and design. Channel streams and logos remain the property of their respective broadcasters and owners.

@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#05070f">
-<meta name="description" content="White TV — spin the globe, pick a country and watch free live TV channels in real time, right inside White TV.">
+<meta name="theme-color" content="#060b16">
+<meta name="author" content="Tylor White">
+<meta name="copyright" content="© 2026 Tylor White. All rights reserved.">
+<meta name="description" content="White TV — spin the globe, pick a country and watch free live TV channels in real time, in up to 4K where the broadcaster provides it.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070f'/%3E%3Cpath d='M14 20l7 24 6-16 6 16 7-24' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%2329b6f6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cpath d='M14 20l7 24 6-16 6 16 7-24' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%232dd4bf'/%3E%3C/svg%3E">
 <title>White TV — Free Live TV Around the World</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon.svg">
@@ -19,28 +21,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#05070f; --panel:#0d1220; --panel2:#131a2e; --line:#232c47;
-  --ink:#f4f7ff; --muted:#9aa7c7; --blue:#29b6f6; --blue-dark:#0288d1; --red:#ff3b30;
+  --bg:#060b16; --panel:#0b1426; --panel2:#101d36; --line:rgba(120,160,220,.16);
+  --ink:#f2f6ff; --muted:#a3b4d4; --blue:#38bdf8; --teal:#2dd4bf; --gold:#d9a441;
+  --blue-dark:#0e7490; --red:#f04438;
   --radius:22px;
+  --glass:linear-gradient(180deg,rgba(18,30,54,.97),rgba(9,16,30,.99));
+  --shadow:0 24px 60px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{
   margin:0;font-family:"Archivo",system-ui,sans-serif;color:var(--ink);background:var(--bg);
-  overflow:hidden;-webkit-font-smoothing:antialiased;
+  overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   background-image:
-    radial-gradient(1.5px 1.5px at 12% 22%,rgba(255,255,255,.9) 50%,transparent 51%),
-    radial-gradient(1px 1px at 32% 8%,rgba(255,255,255,.7) 50%,transparent 51%),
-    radial-gradient(1.5px 1.5px at 58% 16%,rgba(255,255,255,.8) 50%,transparent 51%),
-    radial-gradient(1px 1px at 78% 30%,rgba(255,255,255,.6) 50%,transparent 51%),
-    radial-gradient(1.5px 1.5px at 90% 12%,rgba(255,255,255,.85) 50%,transparent 51%),
-    radial-gradient(1px 1px at 6% 58%,rgba(255,255,255,.55) 50%,transparent 51%),
-    radial-gradient(1px 1px at 44% 44%,rgba(255,255,255,.5) 50%,transparent 51%),
-    radial-gradient(1.5px 1.5px at 68% 62%,rgba(255,255,255,.65) 50%,transparent 51%),
-    radial-gradient(1px 1px at 24% 82%,rgba(255,255,255,.6) 50%,transparent 51%),
-    radial-gradient(1.5px 1.5px at 86% 84%,rgba(255,255,255,.75) 50%,transparent 51%),
-    radial-gradient(900px 600px at 50% 38%,#0a1430 0%,var(--bg) 65%);
+    radial-gradient(1100px 700px at 50% -10%,#10264a 0%,rgba(16,38,74,0) 60%),
+    radial-gradient(900px 620px at 85% 110%,rgba(13,84,96,.28) 0%,rgba(13,84,96,0) 55%),
+    linear-gradient(180deg,#081120 0%,var(--bg) 55%,#04070f 100%);
 }
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -50,17 +47,20 @@ button{cursor:pointer}
 /* ---------- top bar ---------- */
 .topbar{
   flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px;z-index:40;
-  background:linear-gradient(180deg,rgba(5,7,15,.92),rgba(5,7,15,.55));backdrop-filter:blur(8px);
+  background:linear-gradient(180deg,rgba(6,11,22,.94),rgba(6,11,22,.72));backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(120,160,220,.10);
 }
 .icon-btn{
   width:44px;height:44px;flex:none;border:0;border-radius:12px;background:transparent;
   display:grid;place-items:center;color:var(--ink);
 }
 .icon-btn:hover{background:rgba(255,255,255,.09)}
-.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
-.logo-mark{width:36px;height:36px;border-radius:10px;background:#fff;color:#05070f;display:grid;place-items:center;font-size:1rem;position:relative;flex:none}
-.logo-mark::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
-.logo em{font-style:normal;color:var(--blue)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.28rem;letter-spacing:-.03em;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#16305c,#0a1a33);color:#fff;
+  border:1px solid rgba(125,211,252,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 18px rgba(0,0,0,.35);
+  display:grid;place-items:center;font-size:1rem;font-weight:800;position:relative;flex:none}
+.logo-mark::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 2px rgba(45,212,191,.18)}
+.logo em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
 .top-spacer{flex:1}
 .tv-select{
   display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid var(--line);
@@ -80,12 +80,12 @@ button{cursor:pointer}
 /* ---------- layout ---------- */
 .stage{flex:1;min-height:0;display:flex;flex-direction:column}
 .globe-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 10px 0;position:relative}
-#globe{width:min(94vw,calc(52dvh - 150px),640px);height:auto;aspect-ratio:1;flex:none;touch-action:none;cursor:grab;filter:drop-shadow(0 0 34px rgba(41,182,246,.35))}
+#globe{width:min(94vw,calc(52dvh - 150px),640px);height:auto;aspect-ratio:1;flex:none;touch-action:none;cursor:grab;filter:drop-shadow(0 18px 44px rgba(2,12,28,.65)) drop-shadow(0 0 26px rgba(56,189,248,.16))}
 #globe:active{cursor:grabbing}
-#globe path.country{stroke:#05070f;stroke-width:.55;cursor:pointer}
-#globe path.country:hover{stroke:#fff;stroke-width:1.1}
-#globe path.country.selected{stroke:#fff;stroke-width:1.6}
-.globe-hint{color:var(--muted);font-size:.95rem;font-weight:600;margin:2px 0 10px;text-align:center}
+#globe path.country{stroke:rgba(4,16,32,.62);stroke-width:.45;stroke-linejoin:round;cursor:pointer;transition:stroke .15s ease}
+#globe path.country:hover{stroke:rgba(232,246,255,.95);stroke-width:1}
+#globe path.country.selected{stroke:#fff7e0;stroke-width:1.7}
+.globe-hint{color:var(--muted);font-size:.9rem;font-weight:550;letter-spacing:.01em;margin:4px 0 10px;text-align:center}
 .globe-status{text-align:center;color:var(--muted);font-weight:600;margin:0 16px 8px;min-height:1.2em}
 .globe-status:empty{display:none}
 @media(min-width:960px){
@@ -97,40 +97,57 @@ button{cursor:pointer}
 
 /* ---------- panel / bottom sheet ---------- */
 .panel{
-  flex:none;height:48dvh;background:var(--panel);border-top:1px solid var(--line);
+  flex:none;height:48dvh;background:var(--glass);border-top:1px solid var(--line);
   border-radius:26px 26px 0 0;display:flex;flex-direction:column;min-height:0;overflow:hidden;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  box-shadow:0 -18px 50px rgba(0,0,0,.5);
+  box-shadow:0 -18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);
 }
-.sheet-handle{width:56px;height:5px;border-radius:99px;background:#33406b;margin:10px auto 2px;flex:none}
+.sheet-handle{width:52px;height:5px;border-radius:99px;background:rgba(148,184,255,.32);margin:10px auto 2px;flex:none}
 @media(min-width:960px){.sheet-handle{display:none}.panel{box-shadow:none}}
-.panel-scroll{overflow-y:auto;min-height:0;flex:1;padding:8px 18px 22px;scrollbar-width:thin;scrollbar-color:#33406b transparent}
+.panel-scroll{overflow-y:auto;min-height:0;flex:1;padding:8px 18px 22px;scrollbar-width:thin;scrollbar-color:#24365c transparent}
 .panel-head{display:flex;align-items:center;gap:12px;padding:8px 0 4px}
 .back-btn{
   width:52px;height:52px;flex:none;border:0;border-radius:16px;background:var(--panel2);
   font-size:1.25rem;color:var(--ink);display:grid;place-items:center;
 }
-.back-btn:hover{background:#1a2440}
-.panel-head h1,.panel-head h2{margin:0;font-size:clamp(1.25rem,5.4vw,1.55rem);letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.back-btn:hover{background:#16263f}
+.panel-head h1,.panel-head h2{margin:0;font-size:clamp(1.25rem,5.4vw,1.55rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
 .panel-head .flag{font-size:1.7rem;line-height:1}
 .panel-head .clock{margin-left:auto;color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.95rem;white-space:nowrap}
 .panel-sub{color:var(--muted);margin:4px 0 12px;line-height:1.5;font-size:.95rem}
 
 /* player */
-.player{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:16/9;flex:none;border:1px solid var(--line)}
+.player{position:relative;background:#000;border-radius:18px;overflow:hidden;aspect-ratio:16/9;flex:none;border:1px solid rgba(120,160,220,.22);box-shadow:0 14px 34px rgba(0,0,0,.38)}
 .player video{width:100%;height:100%;display:block;background:#000}
 .player-empty{
   position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  text-align:center;padding:20px;color:var(--muted);background:radial-gradient(420px 220px at 50% 40%,#12204a,#000 75%);
+  text-align:center;padding:20px;color:var(--muted);background:radial-gradient(460px 240px at 50% 38%,#14305c 0%,#081426 58%,#02060f 100%);
 }
 .player-empty b{color:var(--ink);font-size:1.08rem}
 .player-empty p{margin:0;max-width:26rem;line-height:1.5;font-size:.92rem}
-.big-play{width:64px;height:64px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#04121f}
-.now-bar{display:flex;align-items:center;gap:10px;padding:12px 2px 2px;min-height:48px}
+.big-play{width:64px;height:64px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#03202b;box-shadow:0 10px 28px rgba(45,212,191,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.now-bar{display:flex;align-items:center;gap:10px;padding:12px 2px 2px;min-height:48px;flex-wrap:wrap}
 .live-badge{background:var(--red);color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.09em;padding:5px 9px;border-radius:6px;flex:none}
 .now-bar b{font-size:1.02rem;line-height:1.25}
 .now-bar small{display:block;color:var(--muted);font-weight:600}
-.now-actions{margin-left:auto;display:flex;gap:6px;flex:none}
+.now-actions{margin-left:auto;display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.quality-badge{
+  position:absolute;top:12px;left:12px;z-index:5;pointer-events:none;
+  background:rgba(4,12,24,.72);border:1px solid rgba(125,211,252,.55);color:#e0f2fe;
+  font-size:.72rem;font-weight:900;letter-spacing:.08em;padding:5px 9px;border-radius:6px;
+  backdrop-filter:blur(6px);
+}
+.quality-badge.uhd{border-color:rgba(217,164,65,.8);color:#fde68a}
+.quality-select{display:inline-flex}
+.quality-select select{
+  background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+  padding:9px 12px;font-weight:800;font-size:.88rem;min-height:42px;cursor:pointer;color:var(--ink);
+}
+.quality-select select:hover{border-color:var(--blue)}
+.quality-select select option{color:#0a0a0a}
+.quality-note{color:#7d8fb0;font-size:.82rem;line-height:1.55;margin:6px 2px 0}
+.player:fullscreen{border-radius:0;border:0}
+.player:fullscreen video{object-fit:contain}
 .small-btn{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:800;font-size:.88rem;min-height:42px}
 .small-btn:hover{border-color:var(--blue)}
 .small-btn.on{color:#ff5a52;border-color:#ff5a52}
@@ -143,13 +160,13 @@ button{cursor:pointer}
 
 /* search + chips */
 .search-row{display:flex;gap:9px;margin:14px 0 10px;flex-wrap:wrap}
-.search-box{flex:1 1 200px;display:flex;align-items:center;gap:9px;background:var(--panel2);border:1.5px solid var(--line);border-radius:999px;padding:0 16px}
+.search-box{flex:1 1 200px;display:flex;align-items:center;gap:9px;background:rgba(16,29,54,.72);border:1.5px solid var(--line);border-radius:999px;padding:0 16px}
 .search-box:focus-within{border-color:var(--blue)}
 .search-box input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:13px 0;font-size:1rem;min-height:48px}
-.search-box input::placeholder{color:#71809f}
+.search-box input::placeholder{color:#7d8fb0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
 .chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font-weight:750;font-size:.9rem;min-height:42px}
-.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#04121f}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--blue),var(--teal));border-color:transparent;color:#03202b}
 .country-fallback{display:flex;gap:9px;align-items:center;margin:10px 0 2px;flex-wrap:wrap}
 .country-fallback label{font-weight:750;font-size:.92rem;color:var(--muted)}
 .country-fallback select{
@@ -162,27 +179,29 @@ button{cursor:pointer}
 .channel-list{display:flex;flex-direction:column}
 .channel-row{
   display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;border:0;
-  border-bottom:1px solid rgba(35,44,71,.65);padding:12px 4px;min-height:68px;color:var(--ink);
+  border-bottom:1px solid rgba(63,92,148,.65);padding:12px 4px;min-height:68px;color:var(--ink);
 }
 .channel-row:hover{background:rgba(255,255,255,.045);border-radius:14px}
-.channel-row.playing{background:rgba(41,182,246,.12);border-radius:14px}
+.channel-row.playing{background:linear-gradient(90deg,rgba(56,189,248,.14),rgba(45,212,191,.07));border-radius:14px}
 .play-circle{
-  width:52px;height:52px;flex:none;border-radius:50%;background:var(--blue);color:#04121f;
+  width:52px;height:52px;flex:none;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--teal));color:#03202b;
+  box-shadow:0 6px 18px rgba(14,116,144,.35),inset 0 1px 0 rgba(255,255,255,.35);
   display:grid;place-items:center;
 }
 .channel-row.playing .play-circle{background:#fff}
 .chan-logo{width:52px;height:38px;flex:none;object-fit:contain;background:rgba(255,255,255,.92);border-radius:9px;padding:3px}
 .chan-initial{
-  width:52px;height:38px;flex:none;border-radius:9px;background:var(--panel2);border:1px solid var(--line);
-  display:grid;place-items:center;font-weight:900;font-size:.82rem;color:var(--blue);
+  width:52px;height:38px;flex:none;border-radius:9px;background:linear-gradient(145deg,#16294d,#0d1a31);border:1px solid var(--line);
+  display:grid;place-items:center;font-weight:800;font-size:.82rem;color:#7dd3fc;
 }
 .chan-meta{flex:1;min-width:0}
 .chan-meta b{display:block;font-size:1.04rem;line-height:1.25;overflow-wrap:anywhere}
 .chan-meta small{color:var(--muted);font-weight:600}
 .chan-code{color:var(--muted);font-weight:750;font-size:.92rem;white-space:nowrap;display:flex;gap:6px;align-items:center}
-.fav-heart{background:none;border:0;font-size:1.25rem;color:#5b6a8f;width:44px;height:44px;flex:none}
+.fav-heart{background:none;border:0;font-size:1.25rem;color:#64769c;width:44px;height:44px;flex:none}
 .fav-heart.on{color:#ff5a52}
-.country-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(35,44,71,.65);padding:13px 4px;min-height:60px;color:var(--ink)}
+.country-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(63,92,148,.65);padding:13px 4px;min-height:60px;color:var(--ink)}
 .country-row:hover{background:rgba(255,255,255,.045);border-radius:14px}
 .country-row .flag{font-size:1.6rem}
 .country-row b{font-size:1.05rem}
@@ -194,7 +213,7 @@ button{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.spinner{animation-duration:2.4s}}
 .show-more{width:100%;margin:16px 0 4px;background:var(--panel2);border:1.5px solid var(--line);border-radius:999px;padding:14px;font-weight:850;min-height:52px}
 .show-more:hover{border-color:var(--blue)}
-.rights{color:#71809f;font-size:.84rem;line-height:1.6;border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.rights{color:#7d8fb0;font-size:.84rem;line-height:1.6;border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
 .rights a{color:var(--blue)}
 
 /* drawer */
@@ -215,15 +234,15 @@ button{cursor:pointer}
 .toast{
   position:fixed;left:50%;transform:translate(-50%,16px);z-index:120;opacity:0;pointer-events:none;transition:.25s;
   bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  background:#fff;color:#05070f;font-weight:800;padding:13px 22px;border-radius:999px;max-width:92vw;text-align:center;
+  background:#fff;color:#060b16;font-weight:800;padding:13px 22px;border-radius:999px;max-width:92vw;text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* buffering + unmute */
 .buffering{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;font-weight:800;text-align:center;padding:16px}
 .buffering .spinner{margin:0}
-.unmute-btn{position:absolute;right:12px;bottom:52px;z-index:5;background:#fff;color:#05070f;border:0;border-radius:999px;padding:11px 18px;font-weight:900;min-height:44px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
-.live-badge.connecting{background:#33406b}
+.unmute-btn{position:absolute;right:12px;bottom:52px;z-index:5;background:#fff;color:#060b16;border:0;border-radius:999px;padding:11px 18px;font-weight:900;min-height:44px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.live-badge.connecting{background:#24365c}
 .live-badge.failed{background:#5a3a12}
 /* API section */
 .api-intro{color:var(--muted);line-height:1.6;font-size:.95rem}
@@ -232,15 +251,27 @@ button{cursor:pointer}
 .endpoint{border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:14px 15px;margin:10px 0}
 .endpoint b{font-size:1rem}
 .endpoint p{color:var(--muted);margin:5px 0 10px;line-height:1.5;font-size:.9rem}
-.endpoint .url{display:block;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--blue);overflow-wrap:anywhere;background:#05070f;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.endpoint .url{display:block;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--blue);overflow-wrap:anywhere;background:#060b16;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
 .endpoint .row{display:flex;gap:8px;flex-wrap:wrap}
 .endpoint a.small-btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
 .get-badge{background:#123a24;color:#4ade80;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:6px;vertical-align:2px;margin-right:7px}
-.api-code{background:#05070f;border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:.8rem;line-height:1.6;color:#c7d6ff}
-.tester{border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;background:rgba(41,182,246,.06)}
+.api-code{background:#060b16;border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:.8rem;line-height:1.6;color:#c7d6ff}
+.tester{border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;background:rgba(56,189,248,.06)}
 .tester label{font-weight:800;font-size:.92rem;display:block;margin-bottom:8px}
 .tester select,.tester input{width:100%;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-weight:700;min-height:48px;margin-bottom:10px;color:var(--ink)}
-.tester-out{font-family:"IBM Plex Mono",monospace;font-size:.78rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:#05070f;border:1px solid var(--line);border-radius:12px;padding:12px;max-height:260px;overflow-y:auto;color:#c7d6ff}
+.tester-out{font-family:"IBM Plex Mono",monospace;font-size:.78rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:#060b16;border:1px solid var(--line);border-radius:12px;padding:12px;max-height:260px;overflow-y:auto;color:#c7d6ff}
+.site-footer{
+  display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between;
+  border-top:1px solid var(--line);margin-top:18px;padding:16px 2px 4px;
+  color:var(--muted);font-size:.86rem;line-height:1.55;
+}
+.site-footer strong{color:var(--ink);font-weight:750;white-space:nowrap}
+.site-footer span:last-child{color:#7d8fb0}
+.drawer .drawer-copy{
+  border-top:1px solid var(--line);margin-top:20px;padding-top:16px;
+  color:var(--muted);font-size:.86rem;line-height:1.6;
+}
+.drawer .drawer-copy strong{color:var(--ink);display:block;font-size:.92rem}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -253,7 +284,7 @@ button{cursor:pointer}
     <a class="logo" href="#" id="logoHome" aria-label="White TV home"><span class="logo-mark">W</span>White<em>TV</em></a>
     <div class="top-spacer"></div>
     <label class="tv-select">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#29b6f6" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="m8 3 4 4 4-4"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="m8 3 4 4 4-4"/></svg>
       <span class="sr-only">Browse by category</span>
       <select id="categorySelect" aria-label="Browse by category">
         <option value="">TV ▾</option>
@@ -276,7 +307,7 @@ button{cursor:pointer}
       </select>
     </label>
     <button class="icon-btn" id="diceBtn" aria-label="Play a random channel" title="Random channel">
-      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="4" fill="rgba(255,255,255,.1)"/><circle cx="8.2" cy="8.2" r="1.7" fill="#ff3b30" stroke="none"/><circle cx="15.8" cy="8.2" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.7" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.7" fill="currentColor" stroke="none"/></svg>
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="4" fill="rgba(255,255,255,.1)"/><circle cx="8.2" cy="8.2" r="1.7" fill="#2dd4bf" stroke="none"/><circle cx="15.8" cy="8.2" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.7" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.7" fill="currentColor" stroke="none"/></svg>
     </button>
     <button class="icon-btn" id="searchBtn" aria-label="Search channels">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
@@ -304,27 +335,34 @@ button{cursor:pointer}
         <div class="player" id="playerBox">
           <video id="video" controls playsinline muted preload="none" aria-label="Live TV player"></video>
           <div class="buffering" id="buffering" hidden><div class="spinner"></div><span id="bufferingText">Connecting…</span></div>
+          <span class="quality-badge" id="qualityBadge" hidden></span>
           <button class="unmute-btn" id="unmuteBtn" hidden>🔊 Tap to unmute</button>
           <div class="player-empty" id="playerEmpty">
             <span class="big-play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <b>Pick a channel below</b>
-            <p>Free-to-air and public live streams play instantly inside White TV — no leaving for another site.</p>
+            <p>Free-to-air and public live streams play instantly inside White TV — no leaving for another site. Playback supports up to <b style="font-size:inherit">4K</b>; each channel plays at the highest quality its broadcaster provides.</p>
           </div>
         </div>
         <div class="now-bar" id="nowBar" hidden>
           <span class="live-badge connecting" id="liveBadge">● CONNECTING</span>
           <div style="min-width:0"><b id="nowName"></b><small id="nowMeta"></small></div>
           <div class="now-actions">
+            <label class="quality-select"><span class="sr-only">Video quality</span>
+              <select id="qualitySelect" aria-label="Video quality" title="Video quality — Auto plays the best quality the broadcaster provides, up to 4K">
+                <option value="auto">Auto · best</option>
+              </select>
+            </label>
             <button class="small-btn" id="nowFav" aria-label="Favourite current channel">♡</button>
             <button class="small-btn" id="nextBtn">Next channel ⏭</button>
             <button class="small-btn" id="fullscreenBtn">⛶ Full screen</button>
           </div>
         </div>
+        <p class="quality-note" id="qualityNote" hidden>Supports up to 4K — this channel plays at the highest quality its broadcaster provides. The badge on the player shows the actual resolution playing.</p>
         <div class="stream-msg" id="streamMsg" hidden></div>
 
         <div class="search-row" id="searchRow">
           <label class="search-box">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9aa7c7" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#a3b4d4" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
             <input id="search" type="search" placeholder="Search channels…" aria-label="Search channels">
           </label>
           <button class="small-btn" id="globalSearchBtn" title="Load the full public channel index and search every country">🌍 Search all countries</button>
@@ -351,8 +389,12 @@ button{cursor:pointer}
           Streams belong to their broadcasters; White TV does not host, re-stream or unlock pay-TV channels,
           and does not bypass paywalls or geo-restrictions. Some feeds go offline, are geo-blocked, or don't
           play in every browser — try another channel if one won't load. Broadcasters who want a feed removed
-          can request removal through the iptv-org project.<br><button class="small-btn" id="apiLinkBtn" style="margin-top:12px">🔌 Channels API — endpoints &amp; live tester</button>
+          can request removal through the iptv-org project. White TV supports playback up to 4K (3840×2160) with no artificial quality cap, but a channel can only play as sharp as the feed its broadcaster publishes — lower-resolution feeds are shown honestly at their real resolution, never fake-upscaled or labelled as HD/4K.<br><button class="small-btn" id="apiLinkBtn" style="margin-top:12px">🔌 Channels API — endpoints &amp; live tester</button>
         </p>
+        <footer class="site-footer">
+          <strong>© 2026 Tylor White. All rights reserved.</strong>
+          <span>White TV name, design &amp; site content. Channel streams and logos belong to their broadcasters.</span>
+        </footer>
       </div>
     </section>
   </main>
@@ -363,6 +405,7 @@ button{cursor:pointer}
     <div class="logo" style="margin-bottom:6px"><span class="logo-mark">W</span>White<em>TV</em></div>
     <h2>Free live TV, worldwide</h2>
     <p>Spin the globe or pick a country, then watch free channels live inside White TV. Paid decoder channels are not included.</p>
+    <p><b style="color:var(--ink)">HD &amp; 4K:</b> playback supports up to 4K (3840×2160) with no quality cap. While a channel plays, use the quality selector beside the player (Auto · best, or a specific resolution the stream actually offers); the badge on the player shows the real resolution. Each channel plays at the highest quality its broadcaster provides — a 720p feed stays 720p.</p>
     <button class="nav" data-nav="countries">🌍&nbsp; Select a country</button>
     <button class="nav" data-nav="kenya">🇰🇪&nbsp; Kenya channels</button>
     <button class="nav" data-nav="all">📺&nbsp; All channels worldwide</button>
@@ -371,6 +414,8 @@ button{cursor:pointer}
     <button class="nav" data-nav="random">🎲&nbsp; Random channel</button>
     <button class="nav" data-nav="api">🔌&nbsp; Channels API</button>
     <p style="margin-top:18px">Install: on Android/Chrome use <b>Install app</b>; on iPhone/Safari use <b>Share → Add to Home Screen</b> when White TV is opened from its web address.</p>
+    <p class="drawer-copy"><strong>© 2026 Tylor White. All rights reserved.</strong>
+    White TV name, design and site content. Channel streams and logos remain the property of their respective broadcasters.</p>
   </nav>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -427,6 +472,8 @@ var isPlayingLive=false;
 var userUnmuted=false;
 var hls=null;
 var playlistCache={};
+var qualityPref="auto"; /* "auto" | target height e.g. "2160","1080","720","480" — kept for this session */
+var hlsLevels=[];       /* renditions of the current HLS stream, best first */
 
 /* ---------------- M3U ---------------- */
 function parseM3U(text,fallbackCode){
@@ -442,8 +489,12 @@ function parseM3U(text,fallbackCode){
       var tvgId=attr("tvg-id");
       var code=(attr("tvg-country")||"").toUpperCase();
       if(!code&&tvgId){var m2=tvgId.match(/\.([a-z]{2})(@|$)/i);if(m2)code=m2[1].toUpperCase()}
+      var qHint=0,qMatch=name.match(/\((\d{3,4})p\)/i);
+      if(qMatch) qHint=parseInt(qMatch[1],10);
+      else if(/\b(4k|uhd)\b/i.test(name)) qHint=2160;
       meta={
         name:name||"Channel",
+        qualityHint:qHint,
         logo:attr("tvg-logo"),
         group:attr("group-title"),
         code:code||fallbackCode||"",
@@ -463,10 +514,22 @@ function fetchPlaylist(url,fallbackCode){
     if(!r.ok) throw new Error("HTTP "+r.status);
     return r.text();
   }).then(function(text){
-    var list=parseM3U(text,fallbackCode);
+    var list=preferHigherQualityFeeds(parseM3U(text,fallbackCode));
     playlistCache[url]=list;
     return list;
   });
+}
+
+/* When a channel is listed more than once (e.g. "News (720p)" and
+   "News (1080p)"), keep only the highest-quality public feed. */
+function preferHigherQualityFeeds(list){
+  var best={},order=[];
+  list.forEach(function(ch){
+    var key=ch.name.replace(/\s*\(\d{3,4}p\)\s*/ig," ").replace(/\s+/g," ").trim().toLowerCase()+"|"+(ch.code||"");
+    if(!(key in best)){best[key]=ch;order.push(key)}
+    else if((ch.qualityHint||0)>(best[key].qualityHint||0)) best[key]=ch;
+  });
+  return order.map(function(k){return best[k]});
 }
 
 /* ---------------- list rendering ---------------- */
@@ -520,7 +583,7 @@ function renderList(){
       +'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>'
       +logo
       +'<button class="chan-meta" data-play="'+i+'" style="background:none;border:0;text-align:left;padding:0;min-height:44px">'
-      +'<b>'+esc(ch.name)+'</b><small>'+esc(ch.group||"Live TV")+(playing?" · now playing":"")+'</small></button>'
+      +'<b>'+esc(ch.name)+'</b><small>'+esc(ch.group||"Live TV")+(ch.qualityHint?" · "+(ch.qualityHint>=2160?"4K":ch.qualityHint+"p")+" feed":"")+(playing?" · now playing":"")+'</small></button>'
       +'<span class="chan-code">'+esc(flagEmoji(ch.code))+" "+esc(ch.code||"")+'</span>'
       +'<button class="fav-heart'+(fav?" on":"")+'" data-fav="'+i+'" aria-label="'+(fav?"Remove":"Add")+" "+esc(ch.name)+' '+(fav?"from":"to")+' favourites">'+(fav?"♥":"♡")+'</button>'
       +'</div>';
@@ -678,7 +741,7 @@ $("unmuteBtn").addEventListener("click",function(){
 });
 video.addEventListener("volumechange",syncUnmute);
 function streamFailed(ch,detail){
-  isPlayingLive=false;setBuffering(false);setBadge("failed","● NOT PLAYING");
+  isPlayingLive=false;setBuffering(false);setBadge("failed","● NOT PLAYING");$("qualityBadge").hidden=true;
   showStreamMsg("<b>"+esc(ch.name)+" won't play right now.</b> Public feeds go offline, some are geo-blocked to their home country, "
     +"and a few don't work in this browser. White TV can't bypass those restrictions — retry, or jump to the next channel."
     +(detail?'<br><small>'+esc(detail)+'</small>':"")
@@ -691,6 +754,73 @@ function streamFailed(ch,detail){
   if(d) d.addEventListener("click",playRandom);
   renderList();
 }
+function qualityLabel(width,height){
+  if(!height&&!width) return "";
+  if(width>=3200||height>=1800) return "4K";
+  if(height) return height+"p";
+  return width+"w";
+}
+function updateQualityBadge(){
+  var badge=$("qualityBadge"),w=video.videoWidth,h=video.videoHeight;
+  if(!currentChannel||!w||!h){badge.hidden=true;return}
+  var label=qualityLabel(w,h);
+  badge.hidden=false;
+  badge.textContent=label;
+  badge.title="Actually playing at "+w+"×"+h;
+  badge.classList.toggle("uhd",label==="4K");
+}
+function resetQualityUI(){
+  hlsLevels=[];
+  var sel=$("qualitySelect");
+  sel.innerHTML='<option value="auto">Auto · best</option>';
+  sel.value="auto";
+  $("qualityBadge").hidden=true;
+}
+/* Populate the selector with only the renditions this stream really has,
+   then apply the session preference (Auto = uncapped ABR up to 4K). */
+function setupQualityLevels(levels){
+  var byLabel={};
+  (levels||[]).forEach(function(lv,idx){
+    if(!lv||(!lv.height&&!lv.width)) return;
+    var label=qualityLabel(lv.width,lv.height);
+    var entry={index:idx,width:lv.width||0,height:lv.height||0,bitrate:lv.bitrate||0,label:label};
+    if(!byLabel[label]||entry.bitrate>byLabel[label].bitrate) byLabel[label]=entry;
+  });
+  hlsLevels=Object.keys(byLabel).map(function(k){return byLabel[k]})
+    .sort(function(a,b){return (b.height-a.height)||(b.bitrate-a.bitrate)});
+  var sel=$("qualitySelect");
+  sel.innerHTML='<option value="auto">Auto · best'+(hlsLevels.length?" (up to "+hlsLevels[0].label+")":"")+'</option>'
+    +hlsLevels.map(function(lv){
+      return '<option value="'+lv.height+'">'+lv.label+(lv.width&&lv.height?" · "+lv.width+"×"+lv.height:"")+'</option>';
+    }).join("");
+  applyQualityPref(false);
+}
+function applyQualityPref(announce){
+  var sel=$("qualitySelect");
+  if(!hls||!hlsLevels.length){sel.value="auto";return}
+  if(qualityPref==="auto"){
+    hls.autoLevelCapping=-1;              /* no cap: ABR may climb to 4K */
+    hls.currentLevel=-1;                  /* back to adaptive */
+    sel.value="auto";
+    if(announce) toast("Quality: Auto — best available, up to "+hlsLevels[0].label);
+    return;
+  }
+  var target=parseInt(qualityPref,10);
+  var pick=null;
+  for(var i=0;i<hlsLevels.length;i++){
+    if(hlsLevels[i].height<=target){pick=hlsLevels[i];break}   /* highest at/below target */
+  }
+  if(!pick) pick=hlsLevels[hlsLevels.length-1];                /* all higher: take the lowest */
+  hls.autoLevelCapping=-1;
+  hls.currentLevel=pick.index;
+  sel.value=String(pick.height);
+  if(announce) toast("Quality: "+pick.label+(pick.width&&pick.height?" ("+pick.width+"×"+pick.height+")":""));
+}
+$("qualitySelect").addEventListener("change",function(){
+  qualityPref=this.value;                 /* remembered for the rest of the session */
+  if(hls&&hlsLevels.length) applyQualityPref(true);
+  else if(qualityPref!=="auto") toast("Quality preference saved — it applies when a stream offers selectable renditions");
+});
 function syncNowFav(){
   if(!currentChannel) return;
   var on=favourites.has(currentChannel.url);
@@ -741,6 +871,10 @@ function startStream(ch,token,isRetry){
   video.removeAttribute("src");
   var isHls=/\.m3u8($|\?)/i.test(ch.url);
   function nativePlay(){
+    /* Native HLS (e.g. iOS Safari) exposes no rendition list; the browser
+       adapts up to the broadcaster's best quality, and the badge still
+       reports the actual resolution. */
+    resetQualityUI();
     video.src=ch.url;
     video.load();
     tryPlay(ch,token);
@@ -754,9 +888,15 @@ function startStream(ch,token,isRetry){
     if(ok&&window.Hls&&Hls.isSupported()){
       hls=new Hls({
         enableWorker:true,
-        capLevelToPlayerSize:true,
-        startLevel:0,
-        maxBufferLength:30,
+        /* No artificial quality cap: adaptive bitrate may use the highest
+           rendition the broadcaster provides, up to 4K (3840×2160) and
+           beyond, regardless of the on-screen player size. */
+        capLevelToPlayerSize:false,
+        startLevel:-1,                    /* ABR picks the start level */
+        abrEwmaDefaultEstimate:6000000,   /* assume a decent connection so HD starts sharp */
+        maxBufferLength:60,
+        maxMaxBufferLength:120,
+        maxBufferSize:120*1000*1000,      /* room for large 4K segments */
         backBufferLength:30,
         manifestLoadingMaxRetry:3,
         levelLoadingMaxRetry:4,
@@ -765,10 +905,14 @@ function startStream(ch,token,isRetry){
       hls.on(Hls.Events.MEDIA_ATTACHED,function(){
         if(token===playToken) hls.loadSource(ch.url);
       });
-      hls.on(Hls.Events.MANIFEST_PARSED,function(){
+      hls.on(Hls.Events.MANIFEST_PARSED,function(_e,data){
         if(token!==playToken) return;
+        setupQualityLevels(data&&data.levels?data.levels:(hls?hls.levels:[]));
         setBuffering(true,"Buffering "+ch.name+"…");
         tryPlay(ch,token);
+      });
+      hls.on(Hls.Events.LEVEL_SWITCHED,function(){
+        if(token===playToken) setTimeout(updateQualityBadge,400);
       });
       hls.on(Hls.Events.ERROR,function(_e,data){
         if(token!==playToken||!data||!data.fatal) return;
@@ -802,6 +946,8 @@ function playChannel(ch){
   recent=[ch].concat(recent.filter(function(r){return r.url!==ch.url})).slice(0,30);
   $("playerEmpty").hidden=true;
   $("nowBar").hidden=false;
+  $("qualityNote").hidden=false;
+  resetQualityUI();
   $("nowName").textContent=ch.name;
   $("nowMeta").textContent=(ch.group?ch.group+" · ":"")+(ch.code?flagEmoji(ch.code)+" "+ch.code+" · ":"")+"connecting…";
   setBadge("connecting","● CONNECTING");
@@ -820,11 +966,16 @@ video.addEventListener("playing",function(){
   if(!currentChannel) return;
   isPlayingLive=true;clearTimeout(watchdog);
   setBuffering(false);setBadge("","● LIVE");
+  var actual=qualityLabel(video.videoWidth,video.videoHeight);
   $("nowMeta").textContent=(currentChannel.group?currentChannel.group+" · ":"")
     +(currentChannel.code?flagEmoji(currentChannel.code)+" "+currentChannel.code+" · ":"")
-    +"live in White TV"+(video.muted?" · muted":"");
+    +"live in White TV"+(actual?" · "+actual+" ("+video.videoWidth+"×"+video.videoHeight+")":"")
+    +(video.muted?" · muted":"");
+  updateQualityBadge();
   syncUnmute();renderList();
 });
+video.addEventListener("resize",updateQualityBadge);
+video.addEventListener("loadedmetadata",updateQualityBadge);
 video.addEventListener("waiting",function(){
   if(currentChannel&&!video.paused) setBuffering(true,"Buffering "+currentChannel.name+"…");
 });
@@ -840,7 +991,11 @@ $("nowFav").addEventListener("click",function(){
 });
 $("fullscreenBtn").addEventListener("click",function(){
   var box=$("playerBox");
-  if(box.requestFullscreen) box.requestFullscreen().catch(function(){});
+  /* Fullscreen keeps the same uncapped stream — Auto can climb to 4K here. */
+  if(box.requestFullscreen) box.requestFullscreen().catch(function(){
+    if(video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  });
+  else if(video.requestFullscreen) video.requestFullscreen().catch(function(){});
   else if(video.webkitEnterFullscreen) video.webkitEnterFullscreen();
 });
 function playNext(){
@@ -1034,7 +1189,7 @@ fetch("https://iptv-org.github.io/api/countries.json")
   .catch(function(){/* fallback list already in place */});
 
 /* ---------------- globe ---------------- */
-var PALETTE=["#22c55e","#ef4444","#f97316","#eab308","#06b6d4","#3b82f6","#a855f7","#ec4899","#14b8a6","#84cc16","#f43f5e","#0ea5e9"];
+var PALETTE=["#2f7d6b","#3a8a7a","#5b9a7d","#7aa87c","#4a7fa5","#35618e","#6b8e6f","#8a9a5b","#c2a878","#b08968","#2e6f8e","#4f9d8f"];
 var ALIASES={
   "united states of america":"US","dem. rep. congo":"CD","dominican rep.":"DO","central african rep.":"CF",
   "s. sudan":"SS","eq. guinea":"GQ","eswatini":"SZ","macedonia":"MK","north macedonia":"MK",
@@ -1078,7 +1233,11 @@ function drawGlobe(){
 }
 function highlightCountry(code){
   if(!globePaths) return;
-  globePaths.classed("selected",function(d){return codeForFeature(d)===code});
+  globePaths
+    .classed("selected",function(d){return codeForFeature(d)===code})
+    .attr("fill",function(d){
+      return codeForFeature(d)===code ? "#d9a441" : (this.getAttribute("data-fill")||"#3a8a7a");
+    });
 }
 function rotateToCountry(code){
   var feature=featuresByCode[code];
@@ -1109,19 +1268,32 @@ function initGlobe(){
   projection=d3.geoOrthographic().scale(288).translate([300,300]).clipAngle(90).precision(0.4);
   pathGen=d3.geoPath(projection);
   var defs=svg.append("defs");
-  var grad=defs.append("radialGradient").attr("id","ocean").attr("cx","38%").attr("cy","34%");
-  grad.append("stop").attr("offset","0%").attr("stop-color","#12264d");
-  grad.append("stop").attr("offset","70%").attr("stop-color","#0a1730");
-  grad.append("stop").attr("offset","100%").attr("stop-color","#050d1f");
+  var grad=defs.append("radialGradient").attr("id","ocean").attr("cx","36%").attr("cy","30%").attr("r","82%");
+  grad.append("stop").attr("offset","0%").attr("stop-color","#1d4476");
+  grad.append("stop").attr("offset","42%").attr("stop-color","#12305c");
+  grad.append("stop").attr("offset","78%").attr("stop-color","#0a1f42");
+  grad.append("stop").attr("offset","100%").attr("stop-color","#05142c");
+  var sheen=defs.append("radialGradient").attr("id","sheen").attr("cx","34%").attr("cy","26%").attr("r","78%");
+  sheen.append("stop").attr("offset","0%").attr("stop-color","rgba(190,230,255,.20)");
+  sheen.append("stop").attr("offset","45%").attr("stop-color","rgba(140,200,255,.05)");
+  sheen.append("stop").attr("offset","82%").attr("stop-color","rgba(4,16,36,0)");
+  sheen.append("stop").attr("offset","100%").attr("stop-color","rgba(2,8,20,.34)");
+  /* soft atmosphere halo behind the sphere */
+  svg.append("circle").attr("cx",300).attr("cy",300).attr("r",295)
+    .attr("fill","none").attr("stroke","rgba(45,212,191,.14)").attr("stroke-width",7);
   svg.append("circle").attr("cx",300).attr("cy",300).attr("r",288)
-    .attr("fill","url(#ocean)").attr("stroke","rgba(41,182,246,.55)").attr("stroke-width",1.4);
+    .attr("fill","url(#ocean)").attr("stroke","rgba(125,211,252,.5)").attr("stroke-width",1.2);
   graticulePath=svg.append("path")
     .datum(d3.geoGraticule10())
-    .attr("fill","none").attr("stroke","rgba(120,180,255,.20)").attr("stroke-width",0.6);
+    .attr("fill","none").attr("stroke","rgba(147,197,253,.13)").attr("stroke-width",0.55);
   var gCountries=svg.append("g");
+  /* light + limb shading over land and ocean, never blocking taps */
+  svg.append("circle").attr("cx",300).attr("cy",300).attr("r",288)
+    .attr("fill","url(#sheen)").style("pointer-events","none");
   markerG=svg.append("g").style("pointer-events","none");
-  markerG.append("circle").attr("r",13).attr("fill","rgba(255,196,0,.28)");
-  markerG.append("circle").attr("r",6.5).attr("fill","#ffc400").attr("stroke","#fff").attr("stroke-width",2.4);
+  markerG.append("circle").attr("r",12).attr("fill","rgba(217,164,65,.16)")
+    .attr("stroke","rgba(217,164,65,.55)").attr("stroke-width",1.2);
+  markerG.append("circle").attr("r",5.5).attr("fill","#d9a441").attr("stroke","#fff7e0").attr("stroke-width",2.2);
 
   fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json")
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
@@ -1138,6 +1310,7 @@ function initGlobe(){
           var seed=String(d.id||i).split("").reduce(function(a,ch){return a+ch.charCodeAt(0)},0);
           return PALETTE[(seed+i)%PALETTE.length];
         })
+        .attr("data-fill",function(){return this.getAttribute("fill")})
         .attr("data-code",function(d){return codeForFeature(d)||""})
         .on("click",function(event,d){
           if(dragMoved) return;
