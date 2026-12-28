@@ -218,6 +218,29 @@ button{cursor:pointer}
   background:#fff;color:#05070f;font-weight:800;padding:13px 22px;border-radius:999px;max-width:92vw;text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* buffering + unmute */
+.buffering{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;font-weight:800;text-align:center;padding:16px}
+.buffering .spinner{margin:0}
+.unmute-btn{position:absolute;right:12px;bottom:52px;z-index:5;background:#fff;color:#05070f;border:0;border-radius:999px;padding:11px 18px;font-weight:900;min-height:44px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.live-badge.connecting{background:#33406b}
+.live-badge.failed{background:#5a3a12}
+/* API section */
+.api-intro{color:var(--muted);line-height:1.6;font-size:.95rem}
+.api-intro b{color:var(--ink)}
+.api-h{font-size:1.08rem;margin:22px 0 8px}
+.endpoint{border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:14px 15px;margin:10px 0}
+.endpoint b{font-size:1rem}
+.endpoint p{color:var(--muted);margin:5px 0 10px;line-height:1.5;font-size:.9rem}
+.endpoint .url{display:block;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--blue);overflow-wrap:anywhere;background:#05070f;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.endpoint .row{display:flex;gap:8px;flex-wrap:wrap}
+.endpoint a.small-btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.get-badge{background:#123a24;color:#4ade80;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:6px;vertical-align:2px;margin-right:7px}
+.api-code{background:#05070f;border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:.8rem;line-height:1.6;color:#c7d6ff}
+.tester{border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;background:rgba(41,182,246,.06)}
+.tester label{font-weight:800;font-size:.92rem;display:block;margin-bottom:8px}
+.tester select,.tester input{width:100%;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-weight:700;min-height:48px;margin-bottom:10px;color:var(--ink)}
+.tester-out{font-family:"IBM Plex Mono",monospace;font-size:.78rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:#05070f;border:1px solid var(--line);border-radius:12px;padding:12px;max-height:260px;overflow-y:auto;color:#c7d6ff}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -279,7 +302,9 @@ button{cursor:pointer}
         <p class="panel-sub" id="panelSub">Free live channels, playing right here in White TV. Tap a channel to watch in real time.</p>
 
         <div class="player" id="playerBox">
-          <video id="video" controls playsinline preload="none" aria-label="Live TV player"></video>
+          <video id="video" controls playsinline muted preload="none" aria-label="Live TV player"></video>
+          <div class="buffering" id="buffering" hidden><div class="spinner"></div><span id="bufferingText">Connecting…</span></div>
+          <button class="unmute-btn" id="unmuteBtn" hidden>🔊 Tap to unmute</button>
           <div class="player-empty" id="playerEmpty">
             <span class="big-play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <b>Pick a channel below</b>
@@ -287,16 +312,17 @@ button{cursor:pointer}
           </div>
         </div>
         <div class="now-bar" id="nowBar" hidden>
-          <span class="live-badge">● LIVE</span>
+          <span class="live-badge connecting" id="liveBadge">● CONNECTING</span>
           <div style="min-width:0"><b id="nowName"></b><small id="nowMeta"></small></div>
           <div class="now-actions">
             <button class="small-btn" id="nowFav" aria-label="Favourite current channel">♡</button>
+            <button class="small-btn" id="nextBtn">Next channel ⏭</button>
             <button class="small-btn" id="fullscreenBtn">⛶ Full screen</button>
           </div>
         </div>
         <div class="stream-msg" id="streamMsg" hidden></div>
 
-        <div class="search-row">
+        <div class="search-row" id="searchRow">
           <label class="search-box">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9aa7c7" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
             <input id="search" type="search" placeholder="Search channels…" aria-label="Search channels">
@@ -304,13 +330,13 @@ button{cursor:pointer}
           <button class="small-btn" id="globalSearchBtn" title="Load the full public channel index and search every country">🌍 Search all countries</button>
         </div>
 
-        <div class="chips" role="group" aria-label="Channel lists">
+        <div class="chips" id="chipsRow" role="group" aria-label="Channel lists">
           <button class="chip" data-tab="channels" aria-pressed="true">Channels</button>
           <button class="chip" data-tab="favourites" aria-pressed="false">♥ Favourites</button>
           <button class="chip" data-tab="recent" aria-pressed="false">Recently watched</button>
         </div>
 
-        <div class="country-fallback">
+        <div class="country-fallback" id="countryRow">
           <label for="countrySelect">Country:</label>
           <select id="countrySelect" aria-label="Choose a country without using the globe"></select>
         </div>
@@ -325,7 +351,7 @@ button{cursor:pointer}
           Streams belong to their broadcasters; White TV does not host, re-stream or unlock pay-TV channels,
           and does not bypass paywalls or geo-restrictions. Some feeds go offline, are geo-blocked, or don't
           play in every browser — try another channel if one won't load. Broadcasters who want a feed removed
-          can request removal through the iptv-org project.
+          can request removal through the iptv-org project.<br><button class="small-btn" id="apiLinkBtn" style="margin-top:12px">🔌 Channels API — endpoints &amp; live tester</button>
         </p>
       </div>
     </section>
@@ -343,6 +369,7 @@ button{cursor:pointer}
     <button class="nav" data-nav="favourites">♥&nbsp; Favourites</button>
     <button class="nav" data-nav="recent">↺&nbsp; Recently watched</button>
     <button class="nav" data-nav="random">🎲&nbsp; Random channel</button>
+    <button class="nav" data-nav="api">🔌&nbsp; Channels API</button>
     <p style="margin-top:18px">Install: on Android/Chrome use <b>Install app</b>; on iPhone/Safari use <b>Share → Add to Home Screen</b> when White TV is opened from its web address.</p>
   </nav>
 </div>
@@ -396,6 +423,8 @@ var recent=[];                 /* channels, newest first (session only) */
 var renderLimit=60;
 var loading=false;
 var currentChannel=null;
+var isPlayingLive=false;
+var userUnmuted=false;
 var hls=null;
 var playlistCache={};
 
@@ -459,6 +488,7 @@ function initials(name){
 }
 function renderList(){
   var area=$("listArea");
+  if(mode==="api"){renderApi();return}
   if(mode==="countries"){renderCountryList();return}
   if(loading){
     area.innerHTML='<div class="state"><div class="spinner"></div><b>Loading live channels…</b>Fetching the public playlist for '+esc(currentTitle)+'.</div>';
@@ -481,7 +511,7 @@ function renderList(){
   var slice=list.slice(0,renderLimit);
   area.innerHTML='<div class="channel-list">'+slice.map(function(ch,i){
     var fav=favourites.has(ch.url);
-    var playing=currentChannel&&currentChannel.url===ch.url;
+    var playing=isPlayingLive&&currentChannel&&currentChannel.url===ch.url;
     var logo=ch.logo
       ? '<img class="chan-logo" src="'+esc(ch.logo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=&quot;chan-initial&quot;>'+esc(initials(ch.name))+'</span>\'">'
       : '<span class="chan-initial">'+esc(initials(ch.name))+'</span>';
@@ -526,6 +556,8 @@ function setHeader(flag,title,sub){
   $("panelTitle").textContent=title;
   $("panelSub").textContent=sub;
   $("backBtn").style.visibility=mode==="countries"?"hidden":"visible";
+  var apiMode=mode==="api";
+  $("searchRow").hidden=apiMode;$("chipsRow").hidden=apiMode;$("countryRow").hidden=apiMode;
 }
 function setTab(next){
   tab=next;renderLimit=60;
@@ -624,19 +656,40 @@ $("listArea").addEventListener("click",function(e){
 
 /* ---------------- player ---------------- */
 var video=$("video");
+var playToken=0, watchdog=null, networkRetries=0, mediaRecoveries=0, watchdogRetries=0;
 function showStreamMsg(html){
   var box=$("streamMsg");
   if(!html){box.hidden=true;box.innerHTML="";return}
   box.hidden=false;box.innerHTML=html;
 }
-function streamFailed(ch){
+function setBadge(state,text){
+  var b=$("liveBadge");b.className="live-badge"+(state?" "+state:"");b.textContent=text;
+}
+function setBuffering(on,text){
+  $("buffering").hidden=!on;
+  if(text) $("bufferingText").textContent=text;
+}
+function syncUnmute(){
+  $("unmuteBtn").hidden=!(currentChannel&&video.muted&&$("playerEmpty").hidden);
+}
+$("unmuteBtn").addEventListener("click",function(){
+  video.muted=false;userUnmuted=true;syncUnmute();
+  video.play().catch(function(){});
+});
+video.addEventListener("volumechange",syncUnmute);
+function streamFailed(ch,detail){
+  isPlayingLive=false;setBuffering(false);setBadge("failed","● NOT PLAYING");
   showStreamMsg("<b>"+esc(ch.name)+" won't play right now.</b> Public feeds go offline, some are geo-blocked to their home country, "
-    +"and a few don't work in this browser. White TV can't bypass those restrictions — try another channel, or retry in a moment."
+    +"and a few don't work in this browser. White TV can't bypass those restrictions — retry, or jump to the next channel."
+    +(detail?'<br><small>'+esc(detail)+'</small>':"")
     +'<br><button class="small-btn" id="retryStream">↻ Retry this channel</button> '
+    +'<button class="small-btn" id="nextStream">⏭ Next channel</button> '
     +'<button class="small-btn" id="randomStream">🎲 Random channel</button>');
-  var r=$("retryStream"),d=$("randomStream");
+  var r=$("retryStream"),n=$("nextStream"),d=$("randomStream");
   if(r) r.addEventListener("click",function(){playChannel(ch)});
+  if(n) n.addEventListener("click",playNext);
   if(d) d.addEventListener("click",playRandom);
+  renderList();
 }
 function syncNowFav(){
   if(!currentChannel) return;
@@ -644,44 +697,140 @@ function syncNowFav(){
   $("nowFav").textContent=on?"♥":"♡";
   $("nowFav").classList.toggle("on",on);
 }
+function tryPlay(ch,token){
+  var promise;
+  try{promise=video.play()}catch(e){promise=null}
+  if(promise&&promise.catch){
+    promise.catch(function(err){
+      if(token!==playToken) return;
+      if(err&&err.name==="NotAllowedError"&&!video.muted){
+        /* unmuted autoplay blocked: fall back to muted start + unmute button */
+        video.muted=true;syncUnmute();
+        video.play().catch(function(){});
+        showStreamMsg("<b>"+esc(ch.name)+" is starting muted.</b> Tap <b>🔊 Tap to unmute</b> on the player for sound.");
+      }
+      /* AbortError etc. are transient while a new source loads — watchdog covers real stalls */
+    });
+  }
+}
+function armWatchdog(ch,token){
+  clearTimeout(watchdog);
+  watchdog=setTimeout(function(){
+    if(token!==playToken||isPlayingLive) return;
+    if(watchdogRetries<1){
+      watchdogRetries++;
+      setBuffering(true,"Still connecting to "+ch.name+" — retrying…");
+      startStream(ch,token,true);
+    }else{
+      streamFailed(ch,"Timed out waiting for the stream to start.");
+    }
+  },22000);
+}
+function loadHlsFallback(){
+  return new Promise(function(resolve){
+    if(window.Hls){resolve(true);return}
+    var script=document.createElement("script");
+    script.src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js";
+    script.onload=function(){resolve(!!window.Hls)};
+    script.onerror=function(){resolve(false)};
+    document.head.appendChild(script);
+  });
+}
+function startStream(ch,token,isRetry){
+  if(hls){try{hls.destroy()}catch(e){}hls=null}
+  video.removeAttribute("src");
+  var isHls=/\.m3u8($|\?)/i.test(ch.url);
+  function nativePlay(){
+    video.src=ch.url;
+    video.load();
+    tryPlay(ch,token);
+  }
+  if(!isHls){nativePlay();return}
+  loadHlsFallback().then(function(ok){
+    if(token!==playToken) return;
+    /* Prefer HLS.js (MSE) wherever supported: some browsers claim native HLS
+       via canPlayType yet fail with "Unable to play media". Native HLS is the
+       fallback for iOS Safari, where MSE is unavailable. */
+    if(ok&&window.Hls&&Hls.isSupported()){
+      hls=new Hls({
+        enableWorker:true,
+        capLevelToPlayerSize:true,
+        startLevel:0,
+        maxBufferLength:30,
+        backBufferLength:30,
+        manifestLoadingMaxRetry:3,
+        levelLoadingMaxRetry:4,
+        fragLoadingMaxRetry:4
+      });
+      hls.on(Hls.Events.MEDIA_ATTACHED,function(){
+        if(token===playToken) hls.loadSource(ch.url);
+      });
+      hls.on(Hls.Events.MANIFEST_PARSED,function(){
+        if(token!==playToken) return;
+        setBuffering(true,"Buffering "+ch.name+"…");
+        tryPlay(ch,token);
+      });
+      hls.on(Hls.Events.ERROR,function(_e,data){
+        if(token!==playToken||!data||!data.fatal) return;
+        if(data.type===Hls.ErrorTypes.NETWORK_ERROR&&networkRetries<3){
+          networkRetries++;
+          setBuffering(true,"Connection hiccup — reconnecting ("+networkRetries+"/3)…");
+          setTimeout(function(){if(token===playToken&&hls)hls.startLoad()},800*networkRetries);
+        }else if(data.type===Hls.ErrorTypes.MEDIA_ERROR&&mediaRecoveries<2){
+          mediaRecoveries++;
+          setBuffering(true,"Recovering playback…");
+          try{
+            if(mediaRecoveries===2&&hls.swapAudioCodec) hls.swapAudioCodec();
+            hls.recoverMediaError();
+          }catch(e){streamFailed(ch,"Media error: "+(data.details||"unknown"))}
+        }else{
+          streamFailed(ch,"Stream error: "+(data.details||data.type||"unknown"));
+        }
+      });
+      hls.attachMedia(video);
+    }else if(video.canPlayType("application/vnd.apple.mpegurl")){
+      nativePlay();
+    }else{
+      streamFailed(ch,"This browser can't play HLS live streams.");
+    }
+  });
+}
 function playChannel(ch){
-  currentChannel=ch;
+  var token=++playToken;
+  currentChannel=ch;isPlayingLive=false;
+  networkRetries=0;mediaRecoveries=0;watchdogRetries=0;
   recent=[ch].concat(recent.filter(function(r){return r.url!==ch.url})).slice(0,30);
   $("playerEmpty").hidden=true;
   $("nowBar").hidden=false;
   $("nowName").textContent=ch.name;
-  $("nowMeta").textContent=(ch.group?ch.group+" · ":"")+(ch.code?flagEmoji(ch.code)+" "+ch.code+" · ":"")+"live in White TV";
-  syncNowFav();
+  $("nowMeta").textContent=(ch.group?ch.group+" · ":"")+(ch.code?flagEmoji(ch.code)+" "+ch.code+" · ":"")+"connecting…";
+  setBadge("connecting","● CONNECTING");
+  setBuffering(true,"Connecting to "+ch.name+"…");
+  /* Start muted so autoplay is allowed; one tap unmutes. If the viewer has
+     already unmuted once this session, keep sound on (with muted fallback). */
+  video.muted=!userUnmuted;
+  syncNowFav();syncUnmute();
   showStreamMsg("");
-  if(hls){try{hls.destroy()}catch(e){}hls=null}
-  video.removeAttribute("src");video.load();
-
-  var isHls=/\.m3u8($|\?)/i.test(ch.url);
-  var nativeHls=video.canPlayType("application/vnd.apple.mpegurl");
-  if(isHls&&!nativeHls&&window.Hls&&Hls.isSupported()){
-    hls=new Hls({enableWorker:true,maxBufferLength:30});
-    hls.loadSource(ch.url);
-    hls.attachMedia(video);
-    hls.on(Hls.Events.MANIFEST_PARSED,function(){video.play().catch(function(){})});
-    hls.on(Hls.Events.ERROR,function(_e,data){
-      if(data&&data.fatal){
-        if(data.type===Hls.ErrorTypes.MEDIA_ERROR){try{hls.recoverMediaError();return}catch(e){}}
-        streamFailed(ch);
-      }
-    });
-  }else{
-    video.src=ch.url;
-    video.play().catch(function(){
-      /* autoplay policy: controls are visible, one tap starts it */
-      showStreamMsg("<b>"+esc(ch.name)+" is loaded.</b> Tap the ▶ on the player to start watching live.");
-    });
-  }
+  startStream(ch,token,false);
+  armWatchdog(ch,token);
   renderList();
   scrollEl.scrollTo({top:0,behavior:"smooth"});
-  toast("▶ "+ch.name+" — live");
 }
+video.addEventListener("playing",function(){
+  if(!currentChannel) return;
+  isPlayingLive=true;clearTimeout(watchdog);
+  setBuffering(false);setBadge("","● LIVE");
+  $("nowMeta").textContent=(currentChannel.group?currentChannel.group+" · ":"")
+    +(currentChannel.code?flagEmoji(currentChannel.code)+" "+currentChannel.code+" · ":"")
+    +"live in White TV"+(video.muted?" · muted":"");
+  syncUnmute();renderList();
+});
+video.addEventListener("waiting",function(){
+  if(currentChannel&&!video.paused) setBuffering(true,"Buffering "+currentChannel.name+"…");
+});
+video.addEventListener("canplay",function(){if(isPlayingLive)setBuffering(false)});
 video.addEventListener("error",function(){
-  if(currentChannel&&video.networkState===3) streamFailed(currentChannel);
+  if(currentChannel&&video.networkState===3&&!hls) streamFailed(currentChannel);
 });
 $("nowFav").addEventListener("click",function(){
   if(!currentChannel) return;
@@ -694,6 +843,15 @@ $("fullscreenBtn").addEventListener("click",function(){
   if(box.requestFullscreen) box.requestFullscreen().catch(function(){});
   else if(video.webkitEnterFullscreen) video.webkitEnterFullscreen();
 });
+function playNext(){
+  var pool=visibleList().length?visibleList():playlist;
+  if(!pool.length){toast("No channels loaded yet");return}
+  var idx=currentChannel?pool.findIndex(function(c){return c.url===currentChannel.url}):-1;
+  var ch=pool[(idx+1)%pool.length];
+  toast("⏭ Next: "+ch.name);
+  playChannel(ch);
+}
+$("nextBtn").addEventListener("click",playNext);
 function playRandom(){
   var pool=playlist.length?playlist:Array.from(favourites.values());
   if(!pool.length){toast("Channels are still loading — try the dice again in a moment");return}
@@ -702,6 +860,138 @@ function playRandom(){
   playChannel(ch);
 }
 $("diceBtn").addEventListener("click",playRandom);
+
+/* ---------------- channels API ---------------- */
+var API_ENDPOINTS=[
+ {group:"JSON API — iptv-org (upstream, public)",items:[
+  ["Channels","https://iptv-org.github.io/api/channels.json","Every channel: id, name, country, categories, languages, website. No stream URLs here — join with Streams."],
+  ["Streams","https://iptv-org.github.io/api/streams.json","Playable stream URLs, each tagged with the channel id it belongs to."],
+  ["Countries","https://iptv-org.github.io/api/countries.json","Country codes, names, languages and flags. White TV uses this for the globe list."],
+  ["Categories","https://iptv-org.github.io/api/categories.json","Category ids (news, sports, movies…) used by the TV menu and category playlists."],
+  ["Languages","https://iptv-org.github.io/api/languages.json","Language codes and names referenced by channels."],
+  ["Logos","https://iptv-org.github.io/api/logos.json","Channel logo image URLs, keyed by channel id."]
+ ]},
+ {group:"M3U playlists — ready to play",items:[
+  ["All channels","https://iptv-org.github.io/iptv/index.m3u","The full public index in one playlist (large). White TV's “Search all countries” loads this."],
+  ["By country","https://iptv-org.github.io/iptv/countries/ke.m3u","Swap ke for any lowercase country code — e.g. ng, za, gb, us. This is what loads when you tap a country."],
+  ["By category","https://iptv-org.github.io/iptv/categories/news.m3u","Swap news for sports, movies, music, kids… This is what the TV ▾ menu loads."]
+ ]}
+];
+var apiRendered=false;
+function copyText(text,btn){
+  function done(){if(btn){var old=btn.textContent;btn.textContent="✓ Copied";setTimeout(function(){btn.textContent=old},1600)}toast("Copied: "+text)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(e){toast(text)}
+    ta.remove();
+  }
+}
+function renderApi(){
+  $("resultLine").textContent="";$("showMore").hidden=true;
+  if(apiRendered) return;
+  apiRendered=true;
+  var html='<p class="api-intro"><b>Yes — the channels have an API.</b> White TV is built on the public, open-source '
+    +'<a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener" style="color:var(--blue)">iptv-org</a> project. '
+    +'White TV does not own or run that API — anyone can use the same endpoints, <b>free, with no API key and no sign-up</b>. '
+    +'They list only publicly available free-to-air / public streams; individual feeds still go offline or are geo-blocked, so availability varies.</p>';
+  API_ENDPOINTS.forEach(function(section){
+    html+='<h3 class="api-h">'+esc(section.group)+'</h3>';
+    section.items.forEach(function(item){
+      html+='<div class="endpoint"><span class="get-badge">GET</span><b>'+esc(item[0])+'</b><p>'+esc(item[2])+'</p>'
+        +'<code class="url">'+esc(item[1])+'</code><div class="row">'
+        +'<button class="small-btn" data-copy="'+esc(item[1])+'">⧉ Copy URL</button>'
+        +'<a class="small-btn" href="'+esc(item[1])+'" target="_blank" rel="noopener">Open ↗</a></div></div>';
+    });
+  });
+  html+='<h3 class="api-h">How channels + streams join</h3>'
+    +'<p class="api-intro">A channel record has no playable URL. Fetch <b>channels.json</b> and <b>streams.json</b>, then match '
+    +'<b>streams[].channel</b> to <b>channels[].id</b>:</p>'
+    +'<pre class="api-code">const [channels, streams] = await Promise.all([\n'
+    +'  fetch("https://iptv-org.github.io/api/channels.json").then(r =&gt; r.json()),\n'
+    +'  fetch("https://iptv-org.github.io/api/streams.json").then(r =&gt; r.json())\n'
+    +']);\n'
+    +'const byId = Object.fromEntries(channels.map(c =&gt; [c.id, c]));\n'
+    +'const playable = streams\n'
+    +'  .filter(s =&gt; byId[s.channel])\n'
+    +'  .map(s =&gt; ({ ...byId[s.channel], url: s.url }));\n'
+    +'// playable[0] → { id, name, country, categories, url: "https://…/index.m3u8" }</pre>'
+    +'<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="small-btn" id="copySnippet">⧉ Copy this code</button></div>';
+  html+='<h3 class="api-h">Live tester</h3>'
+    +'<div class="tester"><label for="apiTestSelect">Test a JSON endpoint (fetched live, right now)</label>'
+    +'<select id="apiTestSelect">'
+    +'<option value="https://iptv-org.github.io/api/countries.json">countries.json — small, fast</option>'
+    +'<option value="https://iptv-org.github.io/api/categories.json">categories.json — small, fast</option>'
+    +'<option value="https://iptv-org.github.io/api/languages.json">languages.json — small, fast</option>'
+    +'<option value="https://iptv-org.github.io/api/channels.json">channels.json — large (several MB)</option>'
+    +'<option value="https://iptv-org.github.io/api/streams.json">streams.json — large (several MB)</option>'
+    +'<option value="https://iptv-org.github.io/api/logos.json">logos.json — large (several MB)</option>'
+    +'</select><button class="small-btn" id="apiTestBtn">▶ Fetch it</button>'
+    +'<p class="api-intro" id="apiTestStatus" aria-live="polite"></p>'
+    +'<div class="tester-out" id="apiTestOut" hidden></div></div>'
+    +'<div class="tester"><label for="apiM3uCode">Test a country playlist (M3U)</label>'
+    +'<input id="apiM3uCode" value="ke" maxlength="2" autocapitalize="none" aria-label="Two-letter country code">'
+    +'<button class="small-btn" id="apiM3uBtn">▶ Fetch playlist</button>'
+    +'<p class="api-intro" id="apiM3uStatus" aria-live="polite"></p>'
+    +'<div class="tester-out" id="apiM3uOut" hidden></div></div>'
+    +'<p class="api-intro">Building an app? The M3U playlists drop straight into VLC, Kodi, TiviMate and most IPTV players; '
+    +'the JSON API suits websites and apps that need search, categories or logos. Please credit iptv-org and respect broadcasters\' rights — '
+    +'these are public free streams only, not pay-TV.</p>';
+  $("listArea").innerHTML=html;
+  $("listArea").querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click",function(){copyText(btn.getAttribute("data-copy"),btn)});
+  });
+  var snippetBtn=$("copySnippet");
+  if(snippetBtn) snippetBtn.addEventListener("click",function(){
+    copyText('const [channels, streams] = await Promise.all([\n  fetch("https://iptv-org.github.io/api/channels.json").then(r => r.json()),\n  fetch("https://iptv-org.github.io/api/streams.json").then(r => r.json())\n]);\nconst byId = Object.fromEntries(channels.map(c => [c.id, c]));\nconst playable = streams.filter(s => byId[s.channel]).map(s => ({ ...byId[s.channel], url: s.url }));',snippetBtn);
+  });
+  $("apiTestBtn").addEventListener("click",function(){
+    var url=$("apiTestSelect").value,status=$("apiTestStatus"),out=$("apiTestOut"),btn=this;
+    btn.disabled=true;status.textContent="Fetching "+url+" …";out.hidden=true;
+    var started=Date.now();
+    fetch(url).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    }).then(function(data){
+      var ms=Date.now()-started;
+      var count=Array.isArray(data)?data.length:Object.keys(data).length;
+      status.innerHTML="<b>✓ Works.</b> "+count.toLocaleString()+" records in "+ms+" ms. First records:";
+      out.hidden=false;
+      out.textContent=JSON.stringify(Array.isArray(data)?data.slice(0,3):data,null,2).slice(0,2400);
+    }).catch(function(err){
+      status.innerHTML="<b>✗ Failed:</b> "+esc(err.message||err)+" — check your connection and try again.";
+    }).then(function(){btn.disabled=false});
+  });
+  $("apiM3uBtn").addEventListener("click",function(){
+    var code=($("apiM3uCode").value||"ke").trim().toLowerCase();
+    var url="https://iptv-org.github.io/iptv/countries/"+code+".m3u";
+    var status=$("apiM3uStatus"),out=$("apiM3uOut"),btn=this;
+    if(!/^[a-z]{2}$/.test(code)){status.textContent="Enter a two-letter country code, e.g. ke, ng, gb.";return}
+    btn.disabled=true;status.textContent="Fetching "+url+" …";out.hidden=true;
+    var started=Date.now();
+    fetch(url).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.text();
+    }).then(function(text){
+      var list=parseM3U(text,code.toUpperCase());
+      status.innerHTML="<b>✓ Works.</b> "+list.length+" playable channels for “"+esc(code.toUpperCase())+"” in "+(Date.now()-started)+" ms:";
+      out.hidden=false;
+      out.textContent=list.slice(0,8).map(function(ch){return ch.name+"\n  "+ch.url}).join("\n")||"(empty playlist)";
+    }).catch(function(err){
+      status.innerHTML="<b>✗ Failed:</b> "+esc(err.message||err)+" — that country code may have no playlist.";
+    }).then(function(){btn.disabled=false});
+  });
+}
+function showApi(){
+  mode="api";currentTitle="Channels API";
+  setHeader("🔌","Channels API","The public JSON + M3U endpoints behind White TV — free, no API key. Copy a URL or test one live below.");
+  renderList();
+  scrollEl.scrollTop=0;
+}
+$("apiLinkBtn").addEventListener("click",showApi);
 
 /* ---------------- drawer ---------------- */
 var drawerBack=$("drawerBack");
@@ -716,6 +1006,7 @@ drawerBack.querySelectorAll("[data-nav]").forEach(function(btn){
     else if(nav==="kenya") loadCountry("KE");
     else if(nav==="all") loadAll();
     else if(nav==="random") playRandom();
+    else if(nav==="api") showApi();
     else{ if(mode==="countries") loadCountry(currentCode); setTab(nav); }
     scrollEl.scrollTop=0;
   });
