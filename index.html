@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="White TV — Kenya's channel guide across DStv, GOtv, StarTimes, Azam TV, Zuku and free-to-air. Compare decoder packages and find where every channel lives.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Cpath d='M18 22l6 20 5-14 5 14 6-20' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23e10600'/%3E%3C/svg%3E">
+<title>White TV — Kenya Decoder & Channel Guide</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="White TV">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0a0a; --paper:#ffffff; --soft:#f4f4f2; --line:#e3e3de; --muted:#5c5c58;
+  --red:#e10600; --red-dark:#b00500; --green:#0a7d3b; --amber:#9a6200;
+  --radius:18px; --shadow:0 18px 44px rgba(10,10,10,.10);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;color:var(--ink);background:var(--paper);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button,[role="button"],select,summary{min-height:40px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:1.05rem;position:relative;flex:none}
+.logo-mark::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.logo em{font-style:normal;color:var(--red)}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.main a{text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:999px}
+nav.main a:hover{background:var(--soft)}
+.live-pill{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;font-weight:700;font-size:.8rem;
+  padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(225,6,0,.55)}70%{box-shadow:0 0 0 8px rgba(225,6,0,0)}100%{box-shadow:0 0 0 0 rgba(225,6,0,0)}}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none}html{scroll-behavior:auto}}
+@media(max-width:820px){nav.main{display:none}.live-pill{margin-left:auto}}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#fff;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding-top:64px;padding-bottom:56px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #333;border-radius:999px;padding:7px 14px;
+  font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d8d8d2}
+.eyebrow .live-dot{flex:none}
+h1{font-size:clamp(2.6rem,6.2vw,4.6rem);line-height:.98;letter-spacing:-.03em;margin:20px 0 18px;font-weight:900}
+h1 .red{color:var(--red)}
+.hero p.lede{font-size:1.13rem;line-height:1.55;color:#cfcfc9;max-width:34rem;margin:0 0 28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:14px 24px;font-weight:800;
+  text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;min-height:48px}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-dark)}
+.btn-ghost{background:transparent;color:#fff;border-color:#444}
+.btn-ghost:hover{border-color:#fff}
+.btn-black{background:var(--ink);color:#fff}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--ink)}
+.hero-stats{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+.hero-stats div b{display:block;font-size:1.7rem;letter-spacing:-.02em}
+.hero-stats div span{color:#a9a9a2;font-size:.85rem;font-weight:600}
+
+/* TV mock */
+.tv{background:#141414;border:1px solid #2c2c2c;border-radius:22px;padding:16px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.tv-head{display:flex;align-items:center;gap:10px;padding:2px 4px 14px}
+.tv-head .dots{display:flex;gap:6px}
+.tv-head .dots i{width:10px;height:10px;border-radius:50%;background:#333;display:block}
+.tv-head .dots i:first-child{background:var(--red)}
+.tv-head span{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:#9a9a92;letter-spacing:.06em}
+.tv-screen{background:#fff;color:var(--ink);border-radius:14px;padding:18px;min-height:300px}
+.tv-now{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:14px}
+.tv-now b{font-size:1.05rem}
+.onair{background:var(--red);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.guide-row{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.guide-row:last-child{border-bottom:0}
+.guide-row .ch{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.85rem;background:var(--soft);border-radius:8px;padding:6px 0;text-align:center}
+.guide-row b{display:block;font-size:.98rem}
+.guide-row small{color:var(--muted)}
+.guide-row .plat{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.tv-stand{width:120px;height:8px;background:#2c2c2c;border-radius:0 0 10px 10px;margin:14px auto 0}
+@media(max-width:940px){.hero-grid{grid-template-columns:1fr;padding-top:44px;padding-bottom:44px}}
+
+/* ---------- sections ---------- */
+section{padding:64px 0}
+.sec-head{max-width:44rem;margin-bottom:34px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.025em;line-height:1.05;margin:0 0 12px;font-weight:900}
+.sec-head p{color:var(--muted);font-size:1.05rem;line-height:1.55;margin:0}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:12px}
+.alt{background:var(--soft)}
+.dark{background:var(--ink);color:#fff}
+.dark .sec-head p{color:#b9b9b1}
+
+/* decoder cards */
+.decoders{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.decoder{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .18s,box-shadow .18s}
+.decoder:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.decoder-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.decoder h3{margin:0;font-size:1.45rem;letter-spacing:-.02em}
+.decoder .type{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.decoder p{margin:0;color:var(--muted);line-height:1.5;font-size:.96rem;flex:1}
+.decoder .from{font-size:.9rem;color:var(--muted)}
+.decoder .from b{font-size:1.5rem;color:var(--ink);letter-spacing:-.02em}
+.decoder .best{font-size:.88rem;background:var(--soft);border-radius:10px;padding:10px 12px;line-height:1.45}
+.decoder .best b{color:var(--red)}
+.decoder button{align-self:flex-start;background:none;border:0;padding:8px 0;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:940px){.decoders{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.decoders{grid-template-columns:1fr}}
+
+/* comparison */
+.compare-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.compare-note{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.pkg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pkg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start}
+.pkg .plat{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.pkg h3{margin:2px 0 4px;font-size:1.2rem;letter-spacing:-.01em}
+.pkg .desc{color:var(--muted);font-size:.92rem;line-height:1.45;margin:0;grid-column:1/-1}
+.pkg .price{text-align:right}
+.pkg .price b{font-size:1.45rem;letter-spacing:-.02em;display:block}
+.pkg .price span{color:var(--muted);font-size:.82rem}
+.pkg .meta{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tag{background:var(--soft);border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:700}
+.tag.free{background:#e5f4ec;color:var(--green)}
+@media(max-width:820px){.pkg-grid{grid-template-columns:1fr}}
+
+/* directory */
+.filters{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:22px}
+.search-row{display:flex;gap:12px;flex-wrap:wrap}
+.search-box{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:999px;padding:0 18px;background:#fff}
+.search-box svg{flex:none}
+.search-box input{border:0;outline:0;flex:1;font-size:1.05rem;padding:14px 0;min-height:48px;background:transparent;min-width:0}
+.filter-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.field label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-weight:600;min-height:46px}
+.cat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.cat-chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:40px}
+.cat-chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:820px){.filter-row{grid-template-columns:1fr 1fr}}
+.result-line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.result-line p{margin:0;font-weight:700}
+.result-line .clear{background:none;border:0;font-weight:800;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 4px}
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.channel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;width:100%}
+.channel:hover{border-color:var(--ink);box-shadow:var(--shadow)}
+.channel-top{display:flex;gap:14px;align-items:center}
+.avatar{width:54px;height:54px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;
+  font-weight:900;font-size:1.05rem;letter-spacing:-.02em;flex:none;text-align:center;line-height:1}
+.avatar.local{background:var(--red)}
+.channel h3{margin:0;font-size:1.12rem;letter-spacing:-.01em;line-height:1.2}
+.channel .sub{color:var(--muted);font-size:.85rem;font-weight:600;margin-top:3px}
+.fav-btn{margin-left:auto;background:var(--soft);border:0;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.15rem;flex:none;color:#9a9a92}
+.fav-btn.on{color:var(--red);background:#fdeceb}
+.channel p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5;flex:1}
+.avail{display:flex;gap:6px;flex-wrap:wrap}
+.avail span{font-size:.76rem;font-weight:800;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px}
+.avail span.fta{border-color:#bfe3cf;background:#e5f4ec;color:var(--green)}
+.channel .watch{font-size:.88rem;font-weight:800}
+.channel .watch i{font-style:normal;color:var(--red)}
+@media(max-width:940px){.channels{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.channels{grid-template-columns:1fr}}
+.empty{border:2px dashed var(--line);border-radius:var(--radius);padding:44px 24px;text-align:center;color:var(--muted)}
+.empty b{color:var(--ink);display:block;font-size:1.15rem;margin-bottom:6px}
+
+/* favourites / recent */
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.shelf-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.shelf-box h3{margin:0 0 6px;font-size:1.2rem}
+.shelf-box>p{margin:0 0 14px;color:var(--muted);font-size:.92rem;line-height:1.5}
+.shelf-list{display:flex;gap:8px;flex-wrap:wrap}
+.shelf-list button{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-height:42px}
+.shelf-list button:hover{background:var(--ink);color:#fff}
+.shelf-empty{color:var(--muted);font-size:.94rem}
+@media(max-width:820px){.shelf{grid-template-columns:1fr}}
+
+/* live FTA */
+.live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.live-card{background:#161616;border:1px solid #2c2c2c;border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px}
+.live-card h3{margin:0;font-size:1.3rem}
+.live-card p{margin:0;color:#b9b9b1;line-height:1.55;font-size:.96rem;flex:1}
+.live-card .how{font-size:.85rem;color:#8f8f87}
+.live-card a{align-self:flex-start}
+@media(max-width:940px){.live-grid{grid-template-columns:1fr}}
+.notice{border:1px solid #333;border-radius:14px;padding:16px 18px;color:#cfcfc9;line-height:1.55;margin-top:20px;font-size:.95rem}
+.notice b{color:#fff}
+
+/* categories */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:20px;text-align:left;cursor:pointer}
+.cat-card:hover{border-color:var(--ink)}
+.cat-card .n{font-family:"IBM Plex Mono",monospace;color:var(--red);font-weight:600;font-size:.85rem}
+.cat-card h3{margin:8px 0 6px;font-size:1.15rem}
+.cat-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+@media(max-width:940px){.cat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cat-grid{grid-template-columns:1fr}}
+
+/* app / github */
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.app-box{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff}
+.app-box h3{margin:0 0 10px;font-size:1.35rem;letter-spacing:-.01em}
+.app-box p{color:var(--muted);line-height:1.55;margin:0 0 14px}
+.app-box ol{margin:0 0 16px;padding-left:22px;line-height:1.65;color:#2c2c2a}
+code{font-family:"IBM Plex Mono",monospace;background:var(--soft);border-radius:6px;padding:2px 7px;font-size:.88em}
+pre{background:var(--ink);color:#e8e8e2;border-radius:14px;padding:16px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:.82rem;line-height:1.55;margin:0 0 16px}
+pre code{background:none;padding:0;color:inherit}
+@media(max-width:820px){.app-grid{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:800;font-size:1.08rem;padding:20px 4px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:1.5rem;color:var(--red);flex:none}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 20px;color:var(--muted);line-height:1.6;max-width:44rem}
+
+/* footer */
+footer{background:var(--ink);color:#b9b9b1;padding:56px 0 40px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px}
+footer h4{color:#fff;margin:0 0 14px;font-size:1rem}
+footer a{color:#b9b9b1;text-decoration:none;display:block;padding:5px 0;line-height:1.4}
+footer a:hover{color:#fff;text-decoration:underline}
+.foot-brand{font-size:1.6rem;font-weight:900;color:#fff;letter-spacing:-.02em}
+.foot-brand em{font-style:normal;color:var(--red)}
+footer p{line-height:1.6;font-size:.94rem}
+.foot-base{border-top:1px solid #2c2c2c;padding-top:22px;font-size:.88rem;line-height:1.6}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr}}
+
+/* modal */
+.modal-back{position:fixed;inset:0;background:rgba(10,10,10,.62);z-index:90;display:none;align-items:flex-end;justify-content:center}
+.modal-back.open{display:flex}
+.modal{background:#fff;width:min(640px,100%);max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:28px;
+  padding-bottom:max(28px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(min-width:700px){.modal-back{align-items:center;padding:24px}.modal{border-radius:24px}}
+.modal-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.modal h3{margin:0;font-size:1.6rem;letter-spacing:-.02em}
+.modal .close{margin-left:auto;background:var(--soft);border:0;width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;flex:none}
+.modal>p{color:var(--muted);line-height:1.6}
+.where{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}
+.where div{display:flex;justify-content:space-between;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.where div:last-child{border-bottom:0}
+.where b{font-size:.98rem}
+.where span{color:var(--muted);font-size:.92rem;text-align:right}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:max(24px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  background:var(--ink);color:#fff;font-weight:700;padding:13px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:120;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#top"><span class="logo-mark">W</span>White<em>TV</em></a>
+    <nav class="main" aria-label="Main">
+      <a href="#decoders">Decoders</a>
+      <a href="#compare">Compare packages</a>
+      <a href="#channels">Channel directory</a>
+      <a href="#live">Watch free</a>
+      <a href="#app">Get the app</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="live-pill" href="#live"><span class="live-dot"></span>Free-to-air live</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="live-dot"></span>Kenya · Updated December 2026</span>
+      <h1>Every decoder.<br>The channels<br>that matter. <span class="red">One guide.</span></h1>
+      <p class="lede">White TV lines up DStv, GOtv, StarTimes, Azam TV, Zuku and free-to-air side by side — so you can see what each package costs, which channels it carries, and exactly where to watch, before you pay a shilling.</p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="#channels">Find a channel</a>
+        <a class="btn btn-ghost" href="#compare">Compare packages</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>6</b><span>platforms covered</span></div>
+        <div><b>25+</b><span>packages compared</span></div>
+        <div><b id="statChannels">—</b><span>channels in directory</span></div>
+        <div><b>KSh 0</b><span>free-to-air, no monthly fee</span></div>
+      </div>
+    </div>
+    <div class="tv" aria-hidden="true">
+      <div class="tv-head"><span class="dots"><i></i><i></i><i></i></span><span>WHITE TV GUIDE — NAIROBI · EAT</span></div>
+      <div class="tv-screen">
+        <div class="tv-now"><b>Tonight on Kenyan TV</b><span class="onair">● ON AIR</span></div>
+        <div class="guide-row"><span class="ch">FTA</span><div><b>Citizen TV</b><small>News, drama &amp; local entertainment</small></div><span class="plat">Free</span></div>
+        <div class="guide-row"><span class="ch">DStv</span><div><b>SuperSport Premier League</b><small>Every Premier League match live</small></div><span class="plat">Sports+</span></div>
+        <div class="guide-row"><span class="ch">Azam</span><div><b>Azam Sports 1 HD</b><small>FKF Premier League, live</small></div><span class="plat">Play</span></div>
+        <div class="guide-row"><span class="ch">GOtv</span><div><b>Maisha Magic Plus</b><small>Kenyan &amp; East African stories</small></div><span class="plat">Starter+</span></div>
+        <div class="guide-row"><span class="ch">Star</span><div><b>Rembo TV</b><small>Swahili drama, daily</small></div><span class="plat">Nyota+</span></div>
+        <div class="guide-row"><span class="ch">Zuku</span><div><b>Zuku Swahili</b><small>Local series &amp; movies</small></div><span class="plat">Smart+</span></div>
+      </div>
+      <div class="tv-stand"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DECODERS ============ -->
+<section id="decoders">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">The platforms</span>
+      <h2>Six ways to watch TV in Kenya</h2>
+      <p>Satellite dish, rooftop aerial, fibre or plain free-to-air — each decoder has a different price, channel line-up and strength. Start here, then compare the packages below.</p>
+    </div>
+    <div class="decoders" id="decoderCards"></div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section id="compare" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Package comparison</span>
+      <h2>What each package costs</h2>
+      <p>Monthly prices and channel counts checked in December 2026. DStv and GOtv both replaced their old packages on 5 November 2026 — the new names and prices are below. Line-ups and prices change, so always confirm with the provider before paying.</p>
+    </div>
+    <div class="compare-tools" id="compareTools" role="group" aria-label="Filter packages by decoder"></div>
+    <p class="compare-note" id="compareNote"></p>
+    <div class="pkg-grid" id="pkgGrid"></div>
+  </div>
+</section>
+
+<!-- ============ DIRECTORY ============ -->
+<section id="channels">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Channel directory</span>
+      <h2>Find where a channel lives</h2>
+      <p>Search by name, or filter by decoder, package, category and local vs international. Tap any channel to see the cheapest package that carries it on each platform. This is a curated directory of the channels Kenyans ask about most, not a provider's full line-up — availability is a guide, so confirm with your provider.</p>
+    </div>
+
+    <div class="filters">
+      <div class="search-row">
+        <label class="search-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="Search channels — try “SuperSport”, “Citizen”, “Cartoon”…" aria-label="Search channels">
+        </label>
+        <button class="chip" id="favToggle" aria-pressed="false">♥ Favourites only</button>
+      </div>
+      <div class="filter-row">
+        <div class="field"><label for="fDecoder">Decoder</label><select id="fDecoder"></select></div>
+        <div class="field"><label for="fPackage">Package</label><select id="fPackage"></select></div>
+        <div class="field"><label for="fCategory">Category</label><select id="fCategory"></select></div>
+        <div class="field"><label for="fOrigin">Local / International</label>
+          <select id="fOrigin">
+            <option value="">All channels</option>
+            <option value="Local">Kenyan / local</option>
+            <option value="International">International</option>
+          </select>
+        </div>
+      </div>
+      <div class="cat-row" id="catChips" role="group" aria-label="Quick category filter"></div>
+    </div>
+
+    <div class="result-line">
+      <p id="resultCount" aria-live="polite"></p>
+      <button class="clear" id="clearFilters">Clear all filters</button>
+    </div>
+    <div class="channels" id="channelGrid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <b>No channels match that search</b>
+      Try a shorter name, or clear a filter or two — the channel may sit on a different decoder than the one selected.
+    </div>
+
+    <div style="height:34px"></div>
+    <div class="shelf">
+      <div class="shelf-box">
+        <h3>♥ Your favourites</h3>
+        <p>Tap the heart on any channel to keep it here for quick access while you browse.</p>
+        <div class="shelf-list" id="favList"><span class="shelf-empty">No favourites yet — tap a heart on a channel card.</span></div>
+      </div>
+      <div class="shelf-box">
+        <h3>Recently viewed</h3>
+        <p>Channels you open appear here, newest first, so you can jump back in one tap.</p>
+        <div class="shelf-list" id="recentList"><span class="shelf-empty">Nothing viewed yet — open any channel above.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE FTA ============ -->
+<section id="live" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Watch free, legally</span>
+      <h2>Free-to-air &amp; official live streams</h2>
+      <p>Kenya's local channels broadcast free over the air — a DVB-T2 TV or free-to-air decoder plus an aerial is all you need, with no monthly fee. Some broadcasters also stream live on their own official pages. White TV links you to those official sources; it does not re-stream anyone's signal.</p>
+    </div>
+    <div class="live-grid">
+      <article class="live-card">
+        <span class="onair" style="align-self:flex-start">● OFFICIAL STREAM</span>
+        <h3>KBC Channel 1</h3>
+        <p>The national broadcaster: news, public affairs, culture and local entertainment in English and Kiswahili. KBC streams live free on its own website.</p>
+        <span class="how">Also free-to-air nationwide · on every decoder's local line-up</span>
+        <a class="btn btn-red" href="https://www.kbc.co.ke/kbc-live/" target="_blank" rel="noopener">Watch on KBC official site</a>
+      </article>
+      <article class="live-card">
+        <span class="onair" style="align-self:flex-start">● OFFICIAL STREAM</span>
+        <h3>Citizen TV</h3>
+        <p>Kenya's most-watched station — news, local drama and entertainment from Royal Media Services, with sister channels Inooro TV and Ramogi TV.</p>
+        <span class="how">Free-to-air on TV · live page on Citizen Digital (YouTube live is now a paid membership)</span>
+        <a class="btn btn-red" href="https://citizen.digital/tv/citizen-tv-live-15" target="_blank" rel="noopener">Open Citizen Digital live</a>
+      </article>
+      <article class="live-card">
+        <span class="onair" style="align-self:flex-start">● FREE-TO-AIR</span>
+        <h3>NTV · KTN · K24 · TV47</h3>
+        <p>The big national stations are all free over the air, alongside vernacular channels like Inooro, Ramogi, Kameme, Kass and Weru, plus gospel, county and education channels — often 50+ stations depending on where you live.</p>
+        <span class="how">Scan your DVB-T2 TV or FTA decoder to see your local list</span>
+        <a class="btn btn-ghost" href="#channels" data-jump-fta>Browse free-to-air channels</a>
+      </article>
+    </div>
+    <div class="notice">
+      <b>About pay channels:</b> SuperSport, M-Net, ESPN, Azam Sports and other subscription channels are watched through the decoder or official app you pay for — DStv/GOtv (MyDStv &amp; GOtv apps), StarTimes ON, AzamTV MAX or Zuku. White TV is a guide that shows you where they live and what they cost; it does not carry pirated streams or unlock pay channels for free.
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section id="categories">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Browse by mood</span>
+      <h2>What are you in the mood for?</h2>
+      <p>Jump straight into a category in the directory — every card shows which decoders carry it.</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- ============ APP / GITHUB ============ -->
+<section id="app" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">White TV as an app</span>
+      <h2>Install it. Host it on GitHub.</h2>
+      <p>White TV is built as a single static page, which makes it ready to become an installable web app (PWA) and to host free on GitHub Pages — no server needed.</p>
+    </div>
+    <div class="app-grid">
+      <div class="app-box">
+        <h3>📱 Install White TV on your phone</h3>
+        <p>Once White TV is hosted on the web (GitHub Pages below), it can live on your home screen like a normal app — full-screen, with its own icon.</p>
+        <ol>
+          <li><b>Android / Chrome:</b> open the site, tap the <b>Install app</b> button below or the ⋮ menu → <b>Install app</b>.</li>
+          <li><b>iPhone / Safari:</b> open the site, tap <b>Share</b> → <b>Add to Home Screen</b>.</li>
+          <li>The White TV icon appears with your other apps and opens full-screen.</li>
+        </ol>
+        <button class="btn btn-black" id="installBtn">Install app</button>
+        <p id="installHint" style="margin-top:12px;font-size:.9rem">If the install prompt doesn't appear here, use your browser menu — “Install app” on Android, or Share → “Add to Home Screen” on iPhone.</p>
+      </div>
+      <div class="app-box">
+        <h3>🐙 Host it free on GitHub Pages</h3>
+        <p>This page is one self-contained <code>index.html</code> file, so publishing it takes a few minutes:</p>
+        <ol>
+          <li>Create a GitHub account and a new repository, e.g. <code>white-tv</code>.</li>
+          <li>Upload <code>index.html</code> to the repository (Add file → Upload files).</li>
+          <li>Open <b>Settings → Pages</b>, set the source to the <code>main</code> branch, and save.</li>
+          <li>Your site goes live at <code>yourname.github.io/white-tv</code> — share that link, and visitors can install it as an app.</li>
+        </ol>
+        <p>To make the install prompt fully automatic, add a <code>manifest.json</code> next to <code>index.html</code>:</p>
+        <pre><code>{
+  "name": "White TV",
+  "short_name": "White TV",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a0a0a",
+  "icons": [{ "src": "icon-512.png",
+              "sizes": "512x512",
+              "type": "image/png" }]
+}</code></pre>
+        <p style="margin:0">Later, the same codebase can be wrapped with Capacitor for the Google Play Store.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Good questions</span>
+      <h2>Before you buy a decoder</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Which decoder is cheapest in Kenya right now?</summary>
+        <p>For pay TV, GOtv Easy starts at KSh 300/month and StarTimes Nyota at KSh 329/month (December 2026). But the cheapest option of all is free-to-air: a DVB-T2 TV or FTA decoder with an aerial picks up Citizen, NTV, KTN, K24, KBC, TV47 and vernacular stations with no monthly fee at all.</p>
+      </details>
+      <details>
+        <summary>Where can I watch the Premier League?</summary>
+        <p>Every Premier League match is on SuperSport via DStv Sports (KSh 3,000) or Ultimate (KSh 7,300); DStv Starter and Select carry selected matches, and GOtv Sports (KSh 3,000) is the aerial option for fuller football coverage. Azam TV is the home of Kenya's own FKF Premier League on Azam Sports.</p>
+      </details>
+      <details>
+        <summary>Can I watch pay channels free on White TV?</summary>
+        <p>No — and be careful with any site that promises that. Subscription channels belong to the providers, so you watch them through your decoder or the provider's official app. White TV helps you compare prices and find channels, and links to official free streams where broadcasters genuinely offer them, like KBC.</p>
+      </details>
+      <details>
+        <summary>What changed with DStv and GOtv in November 2026?</summary>
+        <p>MultiChoice simplified both services on 5 November 2026. DStv's six packages became four — Starter (KSh 750), Select (KSh 1,500), Sports (KSh 3,000) and Ultimate (KSh 7,300), replacing Access, Family, Compact and Premium at lower prices. GOtv likewise became Easy (KSh 300), Starter (KSh 750), Select (KSh 1,500) and Sports (KSh 3,000).</p>
+      </details>
+      <details>
+        <summary>Dish, aerial or fibre — which do I need?</summary>
+        <p>DStv, Azam TV and Zuku satellite need a dish. GOtv and StarTimes aerial decoders work with a rooftop antenna where signal is strong. Zuku also sells fibre TV bundles in covered towns. Free-to-air needs only an aerial and a DVB-T2 TV or FTA box. If you rent or move often, aerial options are usually the simplest.</p>
+      </details>
+      <details>
+        <summary>Are these prices final?</summary>
+        <p>They were checked in December 2026 against provider and press sources listed in the footer, but providers change prices, promotions and channel line-ups. Confirm the current price and line-up with the provider or an authorised dealer before you pay.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">White<em>TV</em></div>
+        <p>Kenya's decoder and channel guide. Compare DStv, GOtv, StarTimes, Azam TV, Zuku and free-to-air, find where every channel lives, and watch through official sources.</p>
+        <p>Package information checked December 2026. Prices and line-ups change — confirm with your provider before paying.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#decoders">Decoders</a>
+        <a href="#compare">Compare packages</a>
+        <a href="#channels">Channel directory</a>
+        <a href="#live">Watch free-to-air</a>
+        <a href="#app">Install &amp; GitHub hosting</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Sources checked Dec 2026</h4>
+        <a href="https://www.techcityng.com/dstv-kenya-new-packages-prices/" target="_blank" rel="noopener">DStv Kenya new packages — TechCity</a>
+        <a href="https://insiderkenya.com/2025/07/08/gotv-prices-and-packages-as-from-august-2025/" target="_blank" rel="noopener">GOtv packages &amp; prices — Insider Kenya</a>
+        <a href="https://techweez.com/2026/12/08/gotv-vs-startimes-packages-prices-and-which-is-better-for-football-epl/" target="_blank" rel="noopener">GOtv vs StarTimes — TechWeez</a>
+        <a href="https://www.jitimu.com/2023/12/azam-kenya-packages-and-channels-list-2020/" target="_blank" rel="noopener">Azam TV Kenya packages — Jitimu</a>
+        <a href="https://zuku.co.ke/zuku-tv" target="_blank" rel="noopener">Zuku TV packages — zuku.co.ke</a>
+        <a href="https://www.dignited.com/53678/list-of-free-to-air-channels-in-kenya/" target="_blank" rel="noopener">Free-to-air channels in Kenya — Dignited</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      White TV is an independent guide and is not affiliated with MultiChoice (DStv/GOtv), StarTimes, Azam Media, Wananchi Group (Zuku) or any broadcaster. Channel and package names belong to their owners. Watch subscription channels only through your decoder or the provider's official app.
+    </div>
+  </div>
+</footer>
+
+<!-- modal + toast -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="avatar" id="modalAvatar">TV</span>
+      <div><h3 id="modalTitle"></h3><div class="sub" id="modalSub" style="color:var(--muted);font-weight:600"></div></div>
+      <button class="close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <p id="modalDesc"></p>
+    <h4 style="margin:20px 0 0">Where to watch</h4>
+    <div class="where" id="modalWhere"></div>
+    <p id="modalGuidance" style="font-size:.94rem"></p>
+    <div class="modal-actions">
+      <button class="btn btn-red" id="modalFav">♥ Add to favourites</button>
+      <a class="btn btn-outline" id="modalLink" href="#" target="_blank" rel="noopener" hidden>Open official stream</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= DATA — checked December 2026 ================= */
+var PLATFORMS = [
+  {id:"dstv", name:"DStv", type:"Satellite dish · MultiChoice", from:750,
+   blurb:"Kenya's premium satellite service and the home of SuperSport. Four packages since November 2026, from Starter to the all-in Ultimate.",
+   best:"Best for: <b>Premier League &amp; premium sport</b>, movies and series."},
+  {id:"gotv", name:"GOtv", type:"Aerial (DTT) · MultiChoice", from:300,
+   blurb:"MultiChoice's aerial service — no dish needed. Four packages from Easy at KSh 300 up to Sports, with local channels and selected football.",
+   best:"Best for: <b>budget family TV</b> without installing a dish."},
+  {id:"startimes", name:"StarTimes", type:"Aerial + dish", from:329,
+   blurb:"The budget all-rounder: aerial bouquets from Nyota at KSh 329, plus dish packages, weekly recharges and strong local &amp; Swahili drama.",
+   best:"Best for: <b>lowest prices</b>, local drama and flexible weekly payments."},
+  {id:"azam", name:"Azam TV", type:"Satellite dish", from:400,
+   blurb:"East African satellite TV with big channel counts for the price — and the exclusive home of Kenya's FKF Premier League on Azam Sports.",
+   best:"Best for: <b>Kenyan football</b> and value-packed channel counts."},
+  {id:"zuku", name:"Zuku", type:"Satellite + fibre TV", from:449,
+   blurb:"Wananchi Group's TV service, sold as satellite bouquets or bundled with home fibre in covered towns. Strong on local and regional channels.",
+   best:"Best for: <b>fibre + TV bundles</b> and regional channels."},
+  {id:"fta", name:"Free-to-Air", type:"Aerial · DVB-T2 · no subscription", from:0,
+   blurb:"Kenya's local stations broadcast free over the air. A DVB-T2 TV or FTA decoder plus an aerial gets Citizen, NTV, KTN, K24, KBC and more — no monthly fee, ever.",
+   best:"Best for: <b>local news &amp; entertainment at KSh 0/month</b>."}
+];
+
+/* price = KSh/month, channels = advertised count */
+var PACKAGES = [
+  {plat:"dstv", name:"Starter", price:750, channels:"115+", desc:"Replaces Access. Local & international entertainment, Maisha Magic, Zee World, kids' channels, SuperSport KICKOFF selected matches and La Liga.", tags:["Selected EPL matches","Kids included"]},
+  {plat:"dstv", name:"Select", price:1500, channels:"145+", desc:"Replaces Family. Adds M-Net movie & series channels, Nickelodeon, CNN and selected Premier League & Champions League matches.", tags:["Movies & series","CNN"]},
+  {plat:"dstv", name:"Sports", price:3000, channels:"155+", desc:"Replaces Compact. Every Premier League, Champions League, Europa & Conference League match, plus SuperSport Swahili, WWE and UFC.", tags:["Every EPL match","17 sports channels"]},
+  {plat:"dstv", name:"Ultimate", price:7300, channels:"176+", desc:"Replaces Premium. Everything on Sports plus Formula 1, MotoGP, rugby, cricket, tennis and golf majors, and the full movie line-up.", tags:["Everything","F1 & rugby"]},
+
+  {plat:"gotv", name:"Easy", price:300, channels:"30", desc:"The entry aerial package: local Kenyan channels, news and basic entertainment. No dish required.", tags:["Cheapest pay TV","Local channels"]},
+  {plat:"gotv", name:"Starter", price:750, channels:"47", desc:"Adds more entertainment, kids' channels and Maisha Magic for family viewing.", tags:["Family viewing"]},
+  {plat:"gotv", name:"Select", price:1500, channels:"66", desc:"Broader movies, series and lifestyle, with selected football coverage.", tags:["Movies & series"]},
+  {plat:"gotv", name:"Sports", price:3000, channels:"73", desc:"GOtv's top tier, built for football fans who want fuller Premier League coverage on an aerial decoder.", tags:["Football focus"]},
+
+  {plat:"startimes", name:"Nyota (aerial)", price:329, channels:"35+", desc:"Entry aerial bouquet: local channels, Rembo TV Swahili drama and basic entertainment. Weekly recharge available (~KSh 110).", tags:["Weekly option","Local drama"]},
+  {plat:"startimes", name:"Basic (aerial)", price:749, channels:"56+", desc:"More sport, movies, Indian drama on StarLife and kids' channels.", tags:["StarLife","Kids"]},
+  {plat:"startimes", name:"Classic (aerial)", price:1149, channels:"75+", desc:"Top aerial tier: ESPN 2, ST Movies Plus, JimJam and the fullest StarTimes aerial line-up.", tags:["ESPN 2","Movies"]},
+  {plat:"startimes", name:"Nova (dish)", price:549, channels:"59", desc:"Cheapest StarTimes dish bouquet for homes outside strong aerial coverage.", tags:["Dish entry"]},
+  {plat:"startimes", name:"Smart (dish)", price:1199, channels:"108", desc:"Mid dish tier with a wide mix of sport, movies and international channels.", tags:["108 channels"]},
+  {plat:"startimes", name:"Super (dish)", price:1799, channels:"126", desc:"Full StarTimes sport and entertainment line-up on satellite.", tags:["Top dish tier"]},
+  {plat:"startimes", name:"Chinese (dish)", price:2300, channels:"140", desc:"Chinese-language bundle on top of the satellite line-up.", tags:["Chinese content"]},
+
+  {plat:"azam", name:"Azam Lite", price:400, channels:"145+", desc:"Entry satellite package: local & regional channels, news, kids and music. Channel count is Azam-advertised; third-party listings differ, so confirm before buying.", tags:["Big channel count"]},
+  {plat:"azam", name:"Azam Pure", price:600, channels:"85+", desc:"Adds regional channels and Azam Sports 2 coverage. (Availability varies — confirm with Azam.)", tags:["Regional sport"]},
+  {plat:"azam", name:"Azam Plus", price:950, channels:"165+", desc:"Expanded movies, documentaries, international news and more sport.", tags:["Movies","World news"]},
+  {plat:"azam", name:"Azam Play", price:1500, channels:"185+", desc:"The full package: Azam Sports 1 HD with live FKF Premier League, kids, Bollywood and the complete line-up.", tags:["FKF Premier League","Full line-up"]},
+
+  {plat:"zuku", name:"Smart (satellite)", price:449, channels:"59", desc:"Entry satellite bouquet focused on local, regional, news and gospel channels.", tags:["Local & regional"]},
+  {plat:"zuku", name:"Smart Plus (satellite)", price:700, channels:"65", desc:"Adds ESPN 1, JimJam, Sky News, Zuku Action and Zuku Music.", tags:["ESPN 1"]},
+  {plat:"zuku", name:"Premium (satellite)", price:1549, channels:"68", desc:"Top satellite tier: adds ESPN 2, Nat Geo and Star Life.", tags:["ESPN 2","Nat Geo"]},
+  {plat:"zuku", name:"Lite (fibre TV)", price:499, channels:"63", desc:"Fibre TV entry tier where Zuku fibre is available — local channels, Zuku Swahili, BBC World News and more.", tags:["Fibre areas"]},
+  {plat:"zuku", name:"Max (fibre TV)", price:799, channels:"96", desc:"Mid fibre tier with a much wider channel list.", tags:["96 channels"]},
+  {plat:"zuku", name:"Ultra (fibre TV)", price:999, channels:"102", desc:"Top fibre TV tier: ESPN, Nat Geo, Star Life and 102 channels in covered towns.", tags:["102 channels"]},
+
+  {plat:"fta", name:"Free-to-Air (DVB-T2)", price:0, channels:"50+*", desc:"No subscription. Citizen, NTV, KTN, K24, KBC, TV47, vernacular, gospel and county channels via aerial. *Count depends on your area — scan to see.", tags:["KSh 0/month","No decoder fee"]}
+];
+
+/* avail: platform -> cheapest package that carries it (guide) */
+var CHANNELS = [
+ /* local FTA */
+ {n:"Citizen TV",c:"Local & News",o:"Local",d:"Kenya's most-watched station: news, local drama, comedy and entertainment from Royal Media Services.",a:{fta:"Free-to-Air",dstv:"Starter",gotv:"Easy",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"},link:"https://citizen.digital/tv/citizen-tv-live-15"},
+ {n:"NTV Kenya",c:"Local & News",o:"Local",d:"Nation Media Group's flagship: news, current affairs, business and entertainment.",a:{fta:"Free-to-Air",dstv:"Starter",gotv:"Easy",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"KTN Home",c:"Local & News",o:"Local",d:"Standard Group entertainment channel: local shows, movies and family programming.",a:{fta:"Free-to-Air",dstv:"Starter",gotv:"Easy",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"KTN News",c:"Local & News",o:"Local",d:"24-hour Kenyan news, politics, business and live events from Standard Group.",a:{fta:"Free-to-Air",dstv:"Starter",gotv:"Easy",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"K24 TV",c:"Local & News",o:"Local",d:"Mediamax news and entertainment channel, known for live coverage and talk shows.",a:{fta:"Free-to-Air",dstv:"Starter",gotv:"Easy",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"KBC Channel 1",c:"Local & News",o:"Local",d:"The national broadcaster: public-service news, culture, education and local entertainment. Streams free on KBC's official site.",a:{fta:"Free-to-Air",dstv:"Starter",gotv:"Easy",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"},link:"https://www.kbc.co.ke/kbc-live/"},
+ {n:"TV47",c:"Local & News",o:"Local",d:"Cape Media's national channel: news, entertainment and county-focused programming.",a:{fta:"Free-to-Air",dstv:"Starter",gotv:"Easy",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"Inooro TV",c:"Vernacular",o:"Local",d:"Kikuyu-language entertainment, news and music from Royal Media Services.",a:{fta:"Free-to-Air",dstv:"Starter",gotv:"Easy",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"Ramogi TV",c:"Vernacular",o:"Local",d:"Luo-language news, entertainment and culture from Royal Media Services.",a:{fta:"Free-to-Air",dstv:"Starter",gotv:"Easy",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"Kameme TV",c:"Vernacular",o:"Local",d:"Kikuyu-language channel from Mediamax: news, music and community programming.",a:{fta:"Free-to-Air",dstv:"Starter",gotv:"Easy",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"Kass TV",c:"Vernacular",o:"Local",d:"Kalenjin-language entertainment, news and music.",a:{fta:"Free-to-Air",dstv:"Starter",gotv:"Easy",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"Weru TV",c:"Vernacular",o:"Local",d:"Meru-language channel covering news, culture and entertainment for the Mt Kenya region.",a:{fta:"Free-to-Air",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"Mutongoi TV",c:"Vernacular",o:"Local",d:"Kamba-language entertainment and community programming.",a:{fta:"Free-to-Air",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"Y254",c:"Music & Youth",o:"Local",d:"KBC's youth channel: music, lifestyle and entertainment for young Kenyans.",a:{fta:"Free-to-Air",startimes:"Nyota",azam:"Azam Lite"}},
+ {n:"Bunge TV",c:"Local & News",o:"Local",d:"Live proceedings of Kenya's Parliament — debates, committees and national events.",a:{fta:"Free-to-Air",startimes:"Nyota"}},
+ {n:"Hope TV",c:"Faith",o:"Local",d:"CITAM's Christian channel: sermons, gospel music and family programming.",a:{fta:"Free-to-Air",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"Family TV",c:"Faith",o:"Local",d:"Kenyan gospel television: preaching, worship and inspirational shows.",a:{fta:"Free-to-Air",startimes:"Nyota",azam:"Azam Lite"}},
+ {n:"Akili TV",c:"Kids & Family",o:"Local",d:"Kenya's children's channel with educational, advert-free kids' programming.",a:{fta:"Free-to-Air",zuku:"Lite (fibre TV)",startimes:"Basic (aerial)"}},
+
+ /* sport */
+ {n:"SuperSport Premier League",c:"Sport",o:"International",d:"Every English Premier League match live, with studio build-up and analysis.",a:{dstv:"Sports",gotv:"Sports"}},
+ {n:"SuperSport KICKOFF",c:"Sport",o:"International",d:"Selected live matches from top leagues including the Premier League — the entry-level football channel.",a:{dstv:"Starter",gotv:"Select"}},
+ {n:"SuperSport La Liga",c:"Sport",o:"International",d:"Spanish La Liga football live, including Real Madrid and Barcelona fixtures.",a:{dstv:"Starter",gotv:"Select"}},
+ {n:"SuperSport Football",c:"Sport",o:"International",d:"Champions League, Europa League and international football coverage.",a:{dstv:"Sports",gotv:"Sports"}},
+ {n:"SuperSport Swahili",c:"Sport",o:"Local",d:"24-hour sports channel with Kiswahili commentary, launched with the November 2026 packages.",a:{dstv:"Sports",gotv:"Sports"}},
+ {n:"SuperSport Blitz",c:"Sport",o:"International",d:"Rolling sports news, highlights and live score coverage all day.",a:{dstv:"Starter",gotv:"Starter"}},
+ {n:"Azam Sports 1 HD",c:"Sport",o:"Local",d:"Home of the FKF Premier League — Kenyan top-flight football live in HD, plus regional sport.",a:{azam:"Azam Play"}},
+ {n:"Azam Sports 2",c:"Sport",o:"Local",d:"More East African football and sport, including Tanzanian Premier League coverage.",a:{azam:"Azam Pure"}},
+ {n:"ESPN 1",c:"Sport",o:"International",d:"US and international sport: basketball, American football, combat sports and more.",a:{startimes:"Classic (aerial)",zuku:"Smart Plus (satellite)",azam:"Azam Plus"}},
+ {n:"ESPN 2",c:"Sport",o:"International",d:"Second ESPN feed with additional live events and studio shows.",a:{startimes:"Classic (aerial)",zuku:"Premium (satellite)"}},
+ {n:"SportyTV",c:"Sport",o:"International",d:"Free-to-view style sports channel with selected football and highlights on some packages.",a:{gotv:"Starter",startimes:"Basic (aerial)"}},
+
+ /* movies & series */
+ {n:"Maisha Magic Plus",c:"Movies & Series",o:"Local",d:"Kenyan and East African drama, comedy and reality — home of beloved local shows.",a:{dstv:"Starter",gotv:"Starter"}},
+ {n:"Maisha Magic Loko",c:"Movies & Series",o:"Local",d:"Swahili-language local entertainment and drama for East African audiences.",a:{dstv:"Starter",gotv:"Starter"}},
+ {n:"M-Net Movies+",c:"Movies & Series",o:"International",d:"Hollywood blockbusters and recent releases, around the clock.",a:{dstv:"Select"}},
+ {n:"M-Net Stars",c:"Movies & Series",o:"International",d:"Popular series and movie favourites from the M-Net stable.",a:{dstv:"Select"}},
+ {n:"Africa Magic Family",c:"Movies & Series",o:"International",d:"African family drama and entertainment from across the continent.",a:{dstv:"Starter",gotv:"Starter"}},
+ {n:"Zee World",c:"Movies & Series",o:"International",d:"Indian drama series dubbed in English — hugely popular telenovela-style storytelling.",a:{dstv:"Starter",gotv:"Starter",startimes:"Basic (aerial)",azam:"Azam Lite"}},
+ {n:"Novela+",c:"Movies & Series",o:"International",d:"International telenovelas and drama series dubbed for African audiences.",a:{dstv:"Starter",gotv:"Starter"}},
+ {n:"Star Life",c:"Movies & Series",o:"International",d:"Indian drama series in English, a StarTimes and Zuku favourite.",a:{startimes:"Basic (aerial)",zuku:"Premium (satellite)",azam:"Azam Plus"}},
+ {n:"Rembo TV",c:"Movies & Series",o:"Local",d:"StarTimes' Swahili drama channel with Kenyan series like Sura ya Pili.",a:{startimes:"Nyota"}},
+ {n:"ST Movies Plus",c:"Movies & Series",o:"International",d:"StarTimes movie channel with Hollywood and international films.",a:{startimes:"Classic (aerial)",startimes2:"",azam:"Azam Plus"}},
+ {n:"Zuku Swahili",c:"Movies & Series",o:"Local",d:"Swahili series, movies and local entertainment from Zuku.",a:{zuku:"Smart"}},
+ {n:"Zuku Action",c:"Movies & Series",o:"International",d:"Action movies and series on Zuku's higher tiers.",a:{zuku:"Smart Plus (satellite)"}},
+ {n:"Nolly Africa",c:"Movies & Series",o:"International",d:"Nollywood movies and Nigerian drama, added to Azam's line-up.",a:{azam:"Azam Plus"}},
+ {n:"AMC",c:"Movies & Series",o:"International",d:"Premium movies and acclaimed series from AMC.",a:{azam:"Azam Plus",dstv:"Select"}},
+ {n:"Pearl Magic",c:"Movies & Series",o:"International",d:"Ugandan and East African entertainment, drama and lifestyle.",a:{dstv:"Starter",gotv:"Starter"}},
+ {n:"Universal TV",c:"Movies & Series",o:"International",d:"US drama, crime series and entertainment from NBCUniversal.",a:{dstv:"Select",gotv:"Select",zuku:"Lite (fibre TV)"}},
+ {n:"BET",c:"Movies & Series",o:"International",d:"Black entertainment: series, music, comedy and culture.",a:{dstv:"Select",gotv:"Select"}},
+
+ /* kids */
+ {n:"Cartoon Network",c:"Kids & Family",o:"International",d:"Cartoons and animated favourites for children and families.",a:{dstv:"Starter",gotv:"Starter"}},
+ {n:"Disney Junior",c:"Kids & Family",o:"International",d:"Gentle animated shows for younger children from Disney.",a:{dstv:"Starter",gotv:"Starter"}},
+ {n:"Nickelodeon",c:"Kids & Family",o:"International",d:"Kids' series, cartoons and family comedy including SpongeBob.",a:{dstv:"Select",gotv:"Select",azam:"Azam Play"}},
+ {n:"JimJam",c:"Kids & Family",o:"International",d:"Pre-school channel with safe, educational entertainment.",a:{startimes:"Classic (aerial)",zuku:"Smart Plus (satellite)"}},
+ {n:"Baby TV",c:"Kids & Family",o:"International",d:"Programming designed for babies and toddlers.",a:{zuku:"Lite (fibre TV)",azam:"Azam Lite",startimes:"Basic (aerial)"}},
+
+ /* news intl */
+ {n:"CNN International",c:"World News",o:"International",d:"24-hour global news from CNN.",a:{dstv:"Select",gotv:"Select",azam:"Azam Lite"}},
+ {n:"BBC World News",c:"World News",o:"International",d:"International news and documentaries from the BBC.",a:{dstv:"Starter",gotv:"Starter",startimes:"Basic (aerial)",azam:"Azam Lite",zuku:"Lite (fibre TV)"}},
+ {n:"Al Jazeera English",c:"World News",o:"International",d:"Global news with strong Africa and Middle East coverage.",a:{dstv:"Starter",gotv:"Starter",startimes:"Nyota",azam:"Azam Lite",zuku:"Lite (fibre TV)"}},
+ {n:"Sky News",c:"World News",o:"International",d:"UK and world news around the clock.",a:{zuku:"Smart Plus (satellite)",azam:"Azam Plus",dstv:"Select"}},
+ {n:"France 24",c:"World News",o:"International",d:"International news from a French perspective, in English.",a:{azam:"Azam Lite",startimes:"Nyota",zuku:"Smart"}},
+ {n:"CGTN",c:"World News",o:"International",d:"China Global Television Network: world news and features.",a:{dstv:"Starter",startimes:"Nyota",azam:"Azam Lite",zuku:"Smart"}},
+ {n:"Africanews",c:"World News",o:"International",d:"Pan-African news in English from Euronews' African service.",a:{azam:"Azam Lite",startimes:"Basic (aerial)"}},
+
+ /* documentary / lifestyle / music */
+ {n:"National Geographic",c:"Documentary",o:"International",d:"Science, nature, history and exploration documentaries.",a:{dstv:"Ultimate",gotv:"Sports",zuku:"Premium (satellite)"}},
+ {n:"Nat Geo Wild",c:"Documentary",o:"International",d:"Wildlife and natural-history programming.",a:{dstv:"Select",gotv:"Select"}},
+ {n:"Discovery Family",c:"Documentary",o:"International",d:"Family-friendly factual entertainment and documentaries.",a:{dstv:"Select"}},
+ {n:"Trace Mziki",c:"Music & Youth",o:"Local",d:"East African music videos and youth culture.",a:{dstv:"Starter",gotv:"Starter"}},
+ {n:"MTV Base",c:"Music & Youth",o:"International",d:"African and international music videos and youth entertainment.",a:{dstv:"Select",gotv:"Select"}},
+ {n:"Zuku Music",c:"Music & Youth",o:"Local",d:"Kenyan and East African music videos on Zuku.",a:{zuku:"Smart Plus (satellite)"}},
+ {n:"Food Network",c:"Lifestyle",o:"International",d:"Cooking shows, chefs and food competitions.",a:{dstv:"Select",gotv:"Select"}},
+ {n:"HGTV",c:"Lifestyle",o:"International",d:"Home renovation, property and interior design shows.",a:{dstv:"Select"}},
+ {n:"TLC",c:"Lifestyle",o:"International",d:"Reality, relationships and lifestyle entertainment.",a:{dstv:"Select",gotv:"Select"}},
+ {n:"E! Entertainment",c:"Lifestyle",o:"International",d:"Celebrity news, red carpets and reality shows.",a:{dstv:"Select",azam:"Azam Play"}},
+ {n:"MUTV",c:"Sport",o:"International",d:"Manchester United TV: club news, classic matches and features for United fans.",a:{azam:"Azam Plus"}},
+ {n:"Liverpool TV",c:"Sport",o:"International",d:"Official Liverpool FC channel with club programming.",a:{zuku:"Lite (fibre TV)"}}
+];
+/* clean stray keys */
+CHANNELS.forEach(function(ch){ Object.keys(ch.a).forEach(function(k){ if(!PLATFORMS.some(function(p){return p.id===k})) delete ch.a[k]; }); });
+
+var CATEGORIES = [
+  {name:"Local & News", desc:"Citizen, NTV, KTN, K24, KBC — Kenya's national stations."},
+  {name:"Sport", desc:"Premier League, FKF Premier League, ESPN and more."},
+  {name:"Movies & Series", desc:"Maisha Magic, M-Net, Zee World, telenovelas and drama."},
+  {name:"Kids & Family", desc:"Cartoon Network, Disney Junior, Nickelodeon, Akili TV."},
+  {name:"Vernacular", desc:"Inooro, Ramogi, Kameme, Kass, Weru and Mutongoi."},
+  {name:"World News", desc:"CNN, BBC, Al Jazeera, Sky News and France 24."},
+  {name:"Documentary", desc:"National Geographic, Nat Geo Wild and Discovery."},
+  {name:"Music & Youth", desc:"Trace Mziki, MTV Base, Y254 and Zuku Music."},
+  {name:"Lifestyle", desc:"Food, homes, reality and celebrity entertainment."},
+  {name:"Faith", desc:"Hope TV, Family TV and gospel programming."}
+];
+
+/* ================= HELPERS / STATE ================= */
+function $(id){return document.getElementById(id)}
+function platName(id){var p=PLATFORMS.find(function(x){return x.id===id});return p?p.name:id}
+function initials(name){
+  var clean=name.replace(/[^A-Za-z0-9 ]/g," ").trim().split(/\s+/);
+  if(clean.length===1) return clean[0].slice(0,3).toUpperCase();
+  return (clean[0][0]+clean[1][0]).toUpperCase();
+}
+var favourites = new Set();
+var recent = [];
+var compareFilter = "all";
+var toastTimer;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show")},2600);
+}
+
+/* ================= DECODER CARDS ================= */
+$("decoderCards").innerHTML = PLATFORMS.map(function(p){
+  var count = PACKAGES.filter(function(x){return x.plat===p.id}).length;
+  return '<article class="decoder">'
+    + '<div class="decoder-top"><div><h3>'+p.name+'</h3><span class="type">'+p.type+'</span></div></div>'
+    + '<p>'+p.blurb+'</p>'
+    + '<div class="best">'+p.best+'</div>'
+    + '<div class="from">'+(p.from===0 ? '<b>KSh 0</b> /month · no subscription' : 'Packages from <b>KSh '+p.from.toLocaleString()+'</b> /month')
+    + ' · '+count+' package'+(count>1?'s':'')+'</div>'
+    + '<button data-decoder-jump="'+p.id+'">See '+p.name+' packages &amp; channels →</button>'
+    + '</article>';
+}).join("");
+
+/* ================= COMPARISON ================= */
+var compareTools = $("compareTools");
+compareTools.innerHTML = [{id:"all",name:"All decoders"}].concat(PLATFORMS).map(function(p){
+  return '<button class="chip" data-compare="'+p.id+'" aria-pressed="'+(p.id==="all")+'">'+p.name+'</button>';
+}).join("");
+
+function renderPackages(){
+  var list = PACKAGES.filter(function(p){return compareFilter==="all"||p.plat===compareFilter})
+                     .slice().sort(function(a,b){return a.price-b.price});
+  $("compareNote").textContent = compareFilter==="all"
+    ? "All "+list.length+" packages across every decoder, cheapest first. Prices checked December 2026 — confirm with the provider before paying."
+    : platName(compareFilter)+" packages, cheapest first. Prices checked December 2026 — confirm with the provider before paying.";
+  $("pkgGrid").innerHTML = list.map(function(p){
+    return '<article class="pkg">'
+      + '<div><span class="plat">'+platName(p.plat)+'</span><h3>'+p.name+'</h3></div>'
+      + '<div class="price"><b>'+(p.price===0?"Free":"KSh "+p.price.toLocaleString())+'</b><span>'+(p.price===0?"no monthly fee":"per month")+'</span></div>'
+      + '<p class="desc">'+p.desc+'</p>'
+      + '<div class="meta"><span class="tag'+(p.price===0?" free":"")+'">'+p.channels+' channels</span>'
+      + p.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div>'
+      + '</article>';
+  }).join("");
+}
+compareTools.addEventListener("click",function(e){
+  var btn=e.target.closest("[data-compare]"); if(!btn) return;
+  compareFilter=btn.getAttribute("data-compare");
+  compareTools.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed", c===btn ? "true":"false")});
+  renderPackages();
+});
+renderPackages();
+
+/* ================= DIRECTORY FILTERS ================= */
+var fDecoder=$("fDecoder"), fPackage=$("fPackage"), fCategory=$("fCategory"), fOrigin=$("fOrigin"), search=$("search");
+fDecoder.innerHTML = '<option value="">All decoders</option>' + PLATFORMS.map(function(p){return '<option value="'+p.id+'">'+p.name+'</option>'}).join("");
+fCategory.innerHTML = '<option value="">All categories</option>' + CATEGORIES.map(function(c){return '<option value="'+c.name+'">'+c.name+'</option>'}).join("");
+
+function refreshPackageOptions(){
+  var d=fDecoder.value;
+  var pkgs=PACKAGES.filter(function(p){return !d||p.plat===d});
+  var current=fPackage.value;
+  fPackage.innerHTML='<option value="">Any package</option>'+pkgs.map(function(p){
+    return '<option value="'+p.plat+"|"+p.name+'">'+platName(p.plat)+" — "+p.name+'</option>';
+  }).join("");
+  if([].some.call(fPackage.options,function(o){return o.value===current})) fPackage.value=current;
+}
+refreshPackageOptions();
+
+$("catChips").innerHTML = CATEGORIES.map(function(c){
+  return '<button class="cat-chip" data-cat="'+c.name+'" aria-pressed="false">'+c.name+'</button>';
+}).join("");
+
+var favOnly=false;
+$("favToggle").addEventListener("click",function(){
+  favOnly=!favOnly;
+  this.setAttribute("aria-pressed", favOnly?"true":"false");
+  renderChannels();
+});
+
+function packageRank(plat,pkgName){
+  var pkg=PACKAGES.find(function(p){return p.plat===plat && p.name===pkgName});
+  return pkg ? pkg.price : 0;
+}
+function channelMatches(ch){
+  var q=search.value.trim().toLowerCase();
+  if(q && (ch.n+" "+ch.c+" "+ch.d).toLowerCase().indexOf(q)===-1) return false;
+  if(favOnly && !favourites.has(ch.n)) return false;
+  if(fCategory.value && ch.c!==fCategory.value) return false;
+  if(fOrigin.value && ch.o!==fOrigin.value) return false;
+  if(fPackage.value){
+    var parts=fPackage.value.split("|"), plat=parts[0], pkg=parts[1];
+    if(!(plat in ch.a)) return false;
+    /* channel is on this package if its cheapest package ranks at or below the chosen one */
+    if(packageRank(plat,ch.a[plat]) > packageRank(plat,pkg)) return false;
+  } else if(fDecoder.value){
+    if(!(fDecoder.value in ch.a)) return false;
+  }
+  return true;
+}
+
+function renderChannels(){
+  var list=CHANNELS.filter(channelMatches);
+  $("resultCount").textContent = list.length+" channel"+(list.length===1?"":"s")+" found"
+    + (favOnly?" in your favourites":"") + " · tap a card for where to watch";
+  $("emptyState").hidden = list.length>0;
+  $("channelGrid").innerHTML = list.map(function(ch){
+    var avail=Object.keys(ch.a).map(function(id){
+      return '<span class="'+(id==="fta"?"fta":"")+'">'+(id==="fta"?"Free-to-air":platName(id))+'</span>';
+    }).join("");
+    var free = "fta" in ch.a;
+    return '<article class="channel" data-channel="'+ch.n+'" tabindex="0" role="button" aria-label="View '+ch.n+'">'
+      + '<div class="channel-top"><span class="avatar'+(ch.o==="Local"?" local":"")+'">'+initials(ch.n)+'</span>'
+      + '<div><h3>'+ch.n+'</h3><div class="sub">'+ch.c+' · '+ch.o+'</div></div>'
+      + '<button class="fav-btn'+(favourites.has(ch.n)?" on":"")+'" data-fav="'+ch.n+'" aria-label="Favourite '+ch.n+'">'+(favourites.has(ch.n)?"♥":"♡")+'</button></div>'
+      + '<p>'+ch.d+'</p>'
+      + '<div class="avail">'+avail+'</div>'
+      + '<div class="watch">'+(free?'Watch <i>free-to-air</i> · also on decoders':'Watch via <i>official decoder / app</i>')+'</div>'
+      + '</article>';
+  }).join("");
+}
+$("statChannels").textContent = CHANNELS.length+"+";
+
+[search,fOrigin,fCategory].forEach(function(el){el.addEventListener("input",renderChannels);el.addEventListener("change",renderChannels)});
+fDecoder.addEventListener("change",function(){refreshPackageOptions();renderChannels()});
+fPackage.addEventListener("change",renderChannels);
+
+$("catChips").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-cat]"); if(!btn) return;
+  var cat=btn.getAttribute("data-cat");
+  var active = fCategory.value===cat;
+  fCategory.value = active ? "" : cat;
+  syncCatChips(); renderChannels();
+});
+function syncCatChips(){
+  document.querySelectorAll("#catChips .cat-chip").forEach(function(c){
+    c.setAttribute("aria-pressed", c.getAttribute("data-cat")===fCategory.value ? "true":"false");
+  });
+}
+fCategory.addEventListener("change",syncCatChips);
+
+$("clearFilters").addEventListener("click",function(){
+  search.value=""; fDecoder.value=""; fCategory.value=""; fOrigin.value="";
+  favOnly=false; $("favToggle").setAttribute("aria-pressed","false");
+  refreshPackageOptions(); fPackage.value=""; syncCatChips(); renderChannels();
+  toast("Filters cleared — showing every channel");
+});
+
+/* favourites + recent shelves */
+function renderShelves(){
+  var favs=[...favourites];
+  $("favList").innerHTML = favs.length
+    ? favs.map(function(n){return '<button data-open="'+n+'">♥ '+n+'</button>'}).join("")
+    : '<span class="shelf-empty">No favourites yet — tap a heart on a channel card.</span>';
+  $("recentList").innerHTML = recent.length
+    ? recent.map(function(n){return '<button data-open="'+n+'">'+n+'</button>'}).join("")
+    : '<span class="shelf-empty">Nothing viewed yet — open any channel above.</span>';
+}
+function toggleFav(name){
+  if(favourites.has(name)){favourites.delete(name);toast(name+" removed from favourites")}
+  else{favourites.add(name);toast("♥ "+name+" added to favourites")}
+  renderChannels(); renderShelves(); syncModalFav(name);
+}
+
+/* ================= MODAL ================= */
+var modalBack=$("modalBack"), currentChannel=null;
+function openChannel(name){
+  var ch=CHANNELS.find(function(c){return c.n===name}); if(!ch) return;
+  currentChannel=ch;
+  recent=[name].concat(recent.filter(function(n){return n!==name})).slice(0,8);
+  renderShelves();
+  $("modalAvatar").textContent=initials(ch.n);
+  $("modalAvatar").className="avatar"+(ch.o==="Local"?" local":"");
+  $("modalTitle").textContent=ch.n;
+  $("modalSub").textContent=ch.c+" · "+ch.o+(("fta" in ch.a)?" · Free-to-air":" · Subscription");
+  $("modalDesc").textContent=ch.d;
+  $("modalWhere").innerHTML=Object.keys(ch.a).map(function(id){
+    var pkg=PACKAGES.find(function(p){return p.plat===id && p.name===ch.a[id]});
+    var price = id==="fta" ? "Free — aerial + DVB-T2 TV/decoder"
+      : (pkg ? "from "+pkg.name+" · KSh "+pkg.price.toLocaleString()+"/month" : "from "+ch.a[id]);
+    return '<div><b>'+platName(id)+'</b><span>'+price+'</span></div>';
+  }).join("");
+  $("modalGuidance").innerHTML = ("fta" in ch.a)
+    ? "<b>How to watch:</b> free over the air with an aerial — scan your DVB-T2 TV or free-to-air decoder. It's also carried in the local line-up of the decoders above."
+    : "<b>How to watch:</b> through your "+Object.keys(ch.a).map(platName).join(" / ")+" decoder or the provider's official app, on the package shown or higher. White TV doesn't stream subscription channels.";
+  var link=$("modalLink");
+  if(ch.link){link.hidden=false;link.href=ch.link}else{link.hidden=true}
+  syncModalFav(name);
+  modalBack.classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function syncModalFav(name){
+  if(!currentChannel || currentChannel.n!==name) return;
+  $("modalFav").textContent = favourites.has(name) ? "♥ In your favourites — tap to remove" : "♡ Add to favourites";
+}
+function closeModal(){modalBack.classList.remove("open");document.body.style.overflow=""}
+$("modalClose").addEventListener("click",closeModal);
+modalBack.addEventListener("click",function(e){if(e.target===modalBack)closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+$("modalFav").addEventListener("click",function(){if(currentChannel)toggleFav(currentChannel.n)});
+
+document.addEventListener("click",function(e){
+  var fav=e.target.closest("[data-fav]");
+  if(fav){e.stopPropagation();toggleFav(fav.getAttribute("data-fav"));return}
+  var open=e.target.closest("[data-open]");
+  if(open){openChannel(open.getAttribute("data-open"));return}
+  var card=e.target.closest("[data-channel]");
+  if(card){openChannel(card.getAttribute("data-channel"));return}
+  var jump=e.target.closest("[data-decoder-jump]");
+  if(jump){
+    var id=jump.getAttribute("data-decoder-jump");
+    compareFilter=id;
+    compareTools.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-compare")===id?"true":"false")});
+    renderPackages();
+    fDecoder.value=id; refreshPackageOptions(); renderChannels();
+    document.getElementById("compare").scrollIntoView({behavior:"smooth"});
+    toast("Showing "+platName(id)+" packages & channels");
+    return;
+  }
+  if(e.target.closest("[data-jump-fta]")){
+    fDecoder.value="fta"; refreshPackageOptions(); renderChannels();
+  }
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Enter" && e.target.matches && e.target.matches("[data-channel]")){
+    openChannel(e.target.getAttribute("data-channel"));
+  }
+});
+
+/* ================= CATEGORY CARDS ================= */
+$("catGrid").innerHTML=CATEGORIES.map(function(c,i){
+  var count=CHANNELS.filter(function(ch){return ch.c===c.name}).length;
+  return '<button class="cat-card" data-catjump="'+c.name+'"><span class="n">'+String(i+1).padStart(2,"0")+' · '+count+' channels</span>'
+    +'<h3>'+c.name+'</h3><p>'+c.desc+'</p></button>';
+}).join("");
+$("catGrid").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-catjump]"); if(!btn) return;
+  fCategory.value=btn.getAttribute("data-catjump");
+  syncCatChips(); renderChannels();
+  document.getElementById("channels").scrollIntoView({behavior:"smooth"});
+});
+
+/* ================= INSTALL (PWA) ================= */
+var deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault(); deferredPrompt=e;
+  $("installHint").textContent="Your browser supports one-tap install — tap the button above.";
+});
+$("installBtn").addEventListener("click",function(){
+  if(deferredPrompt){
+    deferredPrompt["prompt"]();
+    deferredPrompt.userChoice.then(function(choice){
+      toast(choice.outcome==="accepted" ? "White TV is installing — check your home screen" : "No problem — you can install any time from the browser menu");
+      deferredPrompt=null;
+    });
+  } else {
+    toast("Use your browser menu: “Install app” (Android) or Share → “Add to Home Screen” (iPhone)");
+    $("installHint").scrollIntoView({behavior:"smooth",block:"center"});
+  }
+});
+
+renderChannels();
+renderShelves();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
