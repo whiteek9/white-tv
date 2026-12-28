@@ -1,25 +1,22 @@
 # White TV
 
-White TV is a Kenya-first live TV channel guide across decoders: DStv, GOtv, StarTimes, Azam TV, Zuku and free-to-air.
+White TV is a globe-first free live TV web app. Spin the interactive globe, tap a country, choose a channel and watch in real time inside White TV.
 
-It helps visitors:
+Features include:
 
-- search and filter channels by decoder, package, category and local/international;
-- compare decoder packages and monthly prices;
-- see the cheapest package carrying a channel on each platform;
-- save favourites and recently viewed channels during a browsing session;
-- find official free-to-air live links where available; and
-- install the site as a progressive web app (PWA).
+- a colourful drag-to-spin country globe, starting with Kenya;
+- free/public live channels loaded by country, category or the full public index;
+- in-page HLS playback, search and a random-channel dice button;
+- favourites and recently watched channels; and
+- installable progressive web app (PWA) support.
 
-## Important content note
+## Content note
 
-White TV is a guide, not a rebroadcaster. Pay-TV channels remain available through the relevant decoder, subscription or official app. Channel names, logos, packages and prices belong to their respective providers and can change; confirm current details with the provider before subscribing.
-
-Package information in this first version was prepared in December 2026.
+White TV focuses on publicly available free-to-air/public streams, loaded at runtime from public playlists maintained by the iptv-org project. It does not host or rebroadcast streams, carry paid decoder channels, or bypass paywalls and geo-restrictions. Streams remain the broadcasters' property and may be offline, changed or unavailable in some countries.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with any static file server:
+Serve this folder with any static file server:
 
 ```bash
 python3 -m http.server 8000
@@ -33,13 +30,13 @@ Then visit `http://localhost:8000`.
 2. In GitHub, open **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select branch **main** and folder **/(root)**, then save.
-5. GitHub will publish the site at `https://<username>.github.io/white-tv/`.
+5. GitHub publishes the site at `https://<username>.github.io/white-tv/`.
 
 ## Install as an app
 
 After the site is hosted over HTTPS, open it on a phone and use:
 
-- **Android/Chrome:** menu → **Install app** (or the install button on the page, when offered).
+- **Android/Chrome:** menu → **Install app**.
 - **iPhone/Safari:** Share → **Add to Home Screen**.
 
 ## Package as an Android app
