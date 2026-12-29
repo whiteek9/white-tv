@@ -33,6 +33,10 @@ Then visit `http://localhost:8000`.
 4. Select branch **main** and folder **/(root)**, then save.
 5. GitHub publishes the site at `https://<username>.github.io/white-tv/`.
 
+## Download the apps
+
+Android and Windows builds are published in this repository's [Releases](https://github.com/whiteek9/white-tv/releases). Both apps load the live site from this repository, so pushing updates to `main` updates the apps automatically; GitHub Actions also rebuilds the Android APK and Windows portable zip on pushes to `main` (see `app/README.md`).
+
 ## Install as an app
 
 After the site is hosted over HTTPS, open it on a phone and use:
