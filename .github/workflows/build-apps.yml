@@ -1,0 +1,137 @@
+name: Build White TV apps
+
+# Rebuilds the Android APK and Windows portable app whenever the site or app
+# shell changes on main. The apps themselves load the live GitHub Pages site,
+# so normal site pushes update installed apps without a reinstall; these
+# builds refresh the downloadable packages (icon/permissions/version/fallback).
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    # No paths filter: it would also apply to tag pushes and could skip the
+    # release build. This repo is small, so rebuilding on every main push is fine.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  LIVE_URL: https://whiteek9.github.io/white-tv/
+  APP_VERSION: "1.1"
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Generate Capacitor shell from repo site files
+        run: |
+          mkdir -p app-build/www/assets
+          cp index.html manifest.webmanifest sw.js app-build/www/
+          cp -r assets/. app-build/www/assets/
+          cd app-build
+          cat > package.json <<'JSON'
+          {"name":"white-tv-app","version":"1.1.0","private":true,
+           "dependencies":{"@capacitor/android":"^7.0.0","@capacitor/core":"^7.0.0"},
+           "devDependencies":{"@capacitor/cli":"^7.0.0"}}
+          JSON
+          cat > capacitor.config.json <<JSON
+          {"appId":"com.whitetv.app","appName":"White TV","webDir":"www",
+           "server":{"url":"${LIVE_URL}","errorPath":"index.html","androidScheme":"https",
+                     "cleartext":true,
+                     "allowNavigation":["whiteek9.github.io","iptv-org.github.io","*.github.io","github.com"]},
+           "android":{"allowMixedContent":true}}
+          JSON
+          npm install --no-audit --no-fund
+          npx cap add android
+          npx cap sync android
+
+      - name: Set version and cleartext traffic
+        run: |
+          cd app-build/android
+          sed -i "s/versionCode 1/versionCode $(( ${{ github.run_number }} + 1 ))/" app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"${APP_VERSION}\"/" app/build.gradle
+          sed -i 's/android:allowBackup="true"/android:allowBackup="true" android:usesCleartextTraffic="true"/' app/src/main/AndroidManifest.xml
+          grep -E "versionCode|versionName" app/build.gradle
+
+      - name: Build debug APK
+        working-directory: app-build/android
+        run: ./gradlew assembleDebug --console=plain
+
+      - name: Collect APK
+        run: cp app-build/android/app/build/outputs/apk/debug/app-debug.apk White-TV.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: White-TV-Android
+          path: White-TV.apk
+
+  windows:
+    name: Windows portable
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate Electron shell from repo site files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force electron-app/www/assets | Out-Null
+          Copy-Item index.html, manifest.webmanifest, sw.js electron-app/www/
+          Copy-Item -Recurse assets/* electron-app/www/assets/
+          Copy-Item app/electron/main.js electron-app/main.js
+          @'
+          {"name":"white-tv-pc","version":"1.1.0","private":true,"main":"main.js",
+           "description":"White TV - free live TV around the world. (c) 2026 Tylor White."}
+          '@ | Set-Content electron-app/package.json
+          npm install --no-audit --no-fund --prefix electron-app electron@^33 @electron/packager@^18
+
+      - name: Package Windows app
+        shell: pwsh
+        run: |
+          cd electron-app
+          npx @electron/packager . "White TV" --platform=win32 --arch=x64 --out=dist --overwrite --app-version=$env:APP_VERSION
+          Compress-Archive -Path "dist/White TV-win32-x64/*" -DestinationPath ../White-TV-PC-Windows.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: White-TV-Windows
+          path: White-TV-PC-Windows.zip
+
+  release:
+    name: Attach to GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/White-TV.apk
+            dist/White-TV-PC-Windows.zip
+          generate_release_notes: true
