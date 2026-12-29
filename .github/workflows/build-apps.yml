@@ -36,10 +36,10 @@ jobs:
         with:
           node-version: "20"
 
-      - uses: android-actions/setup-android@v3
-
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Generate Capacitor shell from repo site files
         run: |
@@ -101,7 +101,7 @@ jobs:
           Copy-Item -Recurse assets/* electron-app/www/assets/
           Copy-Item app/electron/main.js electron-app/main.js
           @'
-          {"name":"white-tv-pc","version":"1.1.0","private":true,"main":"main.js",
+          {"name":"white-tv-pc","productName":"White TV","version":"1.1.0","private":true,"main":"main.js","author":"Tylor White",
            "description":"White TV - free live TV around the world. (c) 2026 Tylor White."}
           '@ | Set-Content electron-app/package.json
           npm install --no-audit --no-fund --prefix electron-app electron@^33 @electron/packager@^18
@@ -110,8 +110,9 @@ jobs:
         shell: pwsh
         run: |
           cd electron-app
-          npx @electron/packager . "White TV" --platform=win32 --arch=x64 --out=dist --overwrite --app-version=$env:APP_VERSION
-          Compress-Archive -Path "dist/White TV-win32-x64/*" -DestinationPath ../White-TV-PC-Windows.zip -Force
+          npx @electron/packager . "White TV" --platform=win32 --arch=x64 --out=dist --overwrite --app-version=1.1.0
+          Get-ChildItem dist
+          Compress-Archive -Path 'dist\White TV-win32-x64\*' -DestinationPath ..\White-TV-PC-Windows.zip -Force
 
       - uses: actions/upload-artifact@v4
         with:
