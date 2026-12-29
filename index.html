@@ -514,7 +514,11 @@ function fetchPlaylist(url,fallbackCode){
     if(!r.ok) throw new Error("HTTP "+r.status);
     return r.text();
   }).then(function(text){
-    var list=preferHigherQualityFeeds(parseM3U(text,fallbackCode));
+    var parsed=parseM3U(text,fallbackCode);
+    if(fallbackCode) parsed=parsed.filter(function(ch){
+      return !ch.code || ch.code===fallbackCode.toUpperCase();
+    });
+    var list=preferHigherQualityFeeds(parsed);
     playlistCache[url]=list;
     return list;
   });
